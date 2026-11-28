@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import { getEventBySlug } from "@/lib/events";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { events } from "@/data/events";
+import { getEventBySlug } from "@/lib/events";
+import { EventDetailClient } from "@/components/events/EventDetailClient";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return events.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -13,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!event) return { title: "Event not found" };
   return {
     title: event.title,
-    description: event.description[0],
+    description: event.summary,
   };
 }
 
@@ -22,24 +28,16 @@ async function EventDetailContent({ params }: { params: Promise<{ slug: string }
   const event = getEventBySlug(slug);
   if (!event) notFound();
 
-  return (
-    <div className="pt-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-16">
-      <h1 className="font-[var(--font-cormorant)] text-4xl md:text-5xl font-medium mb-4">
-        {event.title}
-      </h1>
-      <p className="text-[color:var(--text-secondary)] max-w-xl mb-6">
-        {event.description[0]}
-      </p>
-      <p className="text-sm text-[color:var(--text-secondary)]">
-        Full event detail page coming at T11.
-      </p>
-    </div>
-  );
+  const related = events
+    .filter((item) => item.eventType === event.eventType && item.slug !== event.slug)
+    .slice(0, 3);
+
+  return <EventDetailClient event={event} related={related} />;
 }
 
 export default function EventDetailPage({ params }: PageProps) {
   return (
-    <Suspense fallback={<div className="pt-24 px-4 py-16">Loading…</div>}>
+    <Suspense fallback={<div className="pt-28 px-4 py-16 max-w-7xl mx-auto">Loading style…</div>}>
       <EventDetailContent params={params} />
     </Suspense>
   );

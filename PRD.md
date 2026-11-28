@@ -316,9 +316,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Modal open/close uses a simple GSAP fade/scale (200 to 300 ms), reduced-motion respected.
 
 **Done when:**
-- [ ] All 15 detail pages build and render; unknown slug returns 404.
-- [ ] Explore modal: pills never clipped, body scrolls, focus trap and Esc work.
-- [ ] CTA messages include the style title and topic; verified at 390 / 768 / 1440.
+- [x] All 15 detail pages build and render; unknown slug returns 404.
+- [x] Explore modal: pills never clipped, body scrolls, focus trap and Esc work.
+- [x] CTA messages include the style title and topic; verified at 390 / 768 / 1440.
 
 ---
 
