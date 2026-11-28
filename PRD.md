@@ -297,9 +297,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Page `<h1>`, intro line, breadcrumbs not required.
 
 **Done when:**
-- [ ] Filters, search and pagination work and persist in the URL; 9 per page.
-- [ ] Cards: arrows, dots, swipe and lightbox all work by mouse, touch and keyboard.
-- [ ] Featured strip renders on the home page; layouts verified at 390 / 768 / 1440.
+- [x] Filters, search and pagination work and persist in the URL; 9 per page.
+- [x] Cards: arrows, dots, swipe and lightbox all work by mouse, touch and keyboard.
+- [x] Featured strip renders on the home page; layouts verified at 390 / 768 / 1440.
 
 ---
 

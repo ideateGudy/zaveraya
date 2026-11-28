@@ -1,0 +1,168 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import type { ImageRef } from "@/types";
+
+interface LightboxProps {
+  images: ImageRef[];
+  initialIndex: number;
+  open: boolean;
+  onClose: () => void;
+  title?: string;
+}
+
+export function Lightbox({
+  images,
+  initialIndex,
+  open,
+  onClose,
+  title = "Image viewer",
+}: LightboxProps) {
+  const [index, setIndex] = useState(initialIndex);
+  const [prevKey, setPrevKey] = useState(`${open}-${initialIndex}-${images.length}`);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  const nextKey = `${open}-${initialIndex}-${images.length}`;
+  if (nextKey !== prevKey) {
+    setPrevKey(nextKey);
+    if (open) {
+      setIndex(Math.min(Math.max(0, initialIndex), Math.max(0, images.length - 1)));
+    }
+  }
+
+  // Focus management & body scroll lock
+  useEffect(() => {
+    if (!open) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const t = setTimeout(() => closeBtnRef.current?.focus(), 20);
+
+    return () => {
+      clearTimeout(t);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [open]);
+
+  // Keyboard navigation + focus trap
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === "ArrowLeft" && images.length > 1) {
+        e.preventDefault();
+        setIndex((i) => (i - 1 + images.length) % images.length);
+        return;
+      }
+      if (e.key === "ArrowRight" && images.length > 1) {
+        e.preventDefault();
+        setIndex((i) => (i + 1) % images.length);
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button, a, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, images.length, onClose]);
+
+  if (!open || images.length === 0) return null;
+
+  const current = images[index] ?? images[0];
+
+  return (
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-[80] flex flex-col justify-between bg-[#06120D]/95 text-[color:var(--band-ink)] p-4 sm:p-6"
+    >
+      {/* Top bar */}
+      <div className="flex items-center justify-between gap-4 shrink-0">
+        <div className="text-sm text-[color:var(--band-ink-muted)]">
+          <span className="font-medium text-[color:var(--band-ink)]">{title}</span>
+          {images.length > 1 ? (
+            <span className="ml-3 text-[color:var(--band-brass)]">
+              {index + 1} / {images.length}
+            </span>
+          ) : null}
+        </div>
+        <button
+          ref={closeBtnRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close lightbox"
+          className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full border border-white/20 text-white hover:border-[color:var(--band-brass)] hover:text-[color:var(--band-brass)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]"
+        >
+          <X className="w-5 h-5" aria-hidden="true" />
+        </button>
+      </div>
+
+      {/* Main image stage */}
+      <div className="relative flex-1 min-h-0 my-4 flex items-center justify-center">
+        {images.length > 1 ? (
+          <button
+            type="button"
+            onClick={() => setIndex((i) => (i - 1 + images.length) % images.length)}
+            aria-label="Previous image"
+            className="absolute left-0 sm:left-2 z-10 inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[#06120D]/75 border border-white/20 text-white hover:border-[color:var(--band-brass)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]"
+          >
+            <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+          </button>
+        ) : null}
+
+        <div className="relative w-full h-full max-w-5xl max-h-[75vh]">
+          <Image
+            src={current.src}
+            alt={current.alt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="object-contain"
+          />
+        </div>
+
+        {images.length > 1 ? (
+          <button
+            type="button"
+            onClick={() => setIndex((i) => (i + 1) % images.length)}
+            aria-label="Next image"
+            className="absolute right-0 sm:right-2 z-10 inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[#06120D]/75 border border-white/20 text-white hover:border-[color:var(--band-brass)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]"
+          >
+            <ChevronRight className="w-5 h-5" aria-hidden="true" />
+          </button>
+        ) : null}
+      </div>
+
+      {/* Caption */}
+      <p className="text-center text-sm text-[color:var(--band-ink-muted)] shrink-0 max-w-2xl mx-auto">
+        {current.alt}
+      </p>
+    </div>
+  );
+}
