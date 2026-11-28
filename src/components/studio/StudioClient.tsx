@@ -6,7 +6,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, Box, Compass, RotateCcw } from "lucide-react";
 import { studioOptions, venueWalkthroughs, type VenueWalkthrough } from "@/data/studio-options";
-import { events } from "@/data/events";
 import { shouldUseStaticFallback } from "@/lib/capability";
 import { gsap } from "@/lib/gsap";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -103,11 +102,7 @@ export function StudioClient() {
     studioOptions.layouts.find((l) => l.id === selection.layout) ??
     studioOptions.layouts[0];
 
-  // Temporary placeholder preview keyed by occasion until T19 real studio renders
-  // TODO(client): replace at T19 with /images/studio/<occasion>-<palette>.webp
-  const previewSrc =
-    events.find((e) => e.eventType === selection.occasion)?.images["stage-focal"][0]?.src ??
-    "/images/_placeholders/stage-focal.svg";
+  const previewSrc = `/images/studio/${selection.occasion}-${selection.palette}.webp`;
 
   const summaryText = `Your design: ${occasionMeta.label} · ${paletteMeta.label} · ${floralMeta.label} · ${lightingMeta.label} · ${layoutMeta.label}`;
 

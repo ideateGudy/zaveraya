@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -53,6 +54,29 @@ export default function AboutPage() {
               a family naming ceremony, or a quiet memorial tribute, we bring
               the same architectural discipline and calm attention to detail.
             </p>
+          </div>
+        </div>
+
+        {/* Studio & Materials Photography */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[color:var(--border)] bg-[color:var(--band)]">
+            <Image
+              src="/images/about/studio-workshop.webp"
+              alt="ZAVÉRAYA production workshop with custom arches, floral vessels, and lighting hardware"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[color:var(--border)] bg-[color:var(--band)]">
+            <Image
+              src="/images/about/materials-flatlay.webp"
+              alt="Flat-lay of emerald velvet, warm ivory linen, brushed brass hardware, and floral samples"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
         </div>
 

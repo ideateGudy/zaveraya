@@ -1,9 +1,8 @@
 import type { EventItem, ImageRef, PhotoCategory } from "@/types";
 
-// TODO(client): replace at T19 with real photography from public/images/events/<slug>/
-function placeholderImages(title: string): Record<PhotoCategory, ImageRef[]> {
+function eventImages(slug: string, title: string): Record<PhotoCategory, ImageRef[]> {
   const make = (cat: PhotoCategory, label: string, index: number): ImageRef => ({
-    src: `/images/_placeholders/${cat}.svg`, // TODO(client): replace at T19
+    src: `/images/events/${slug}/${cat}-${index}.webp`,
     alt: `${title} — ${label} view ${index}`,
     width: 1200,
     height: 896,
@@ -44,7 +43,7 @@ export const events: EventItem[] = [
     startingFromNgn: 3500000, // TODO(client): confirm starting price band
     priceBand: "From ₦3,500,000", // TODO(client)
     featured: true,
-    images: placeholderImages("Royal Emerald Banquet"),
+    images: eventImages("royal-emerald-banquet", "Royal Emerald Banquet"),
     whatsappTopic: "Royal Emerald Banquet (Wedding)",
   },
   {
@@ -66,7 +65,7 @@ export const events: EventItem[] = [
     startingFromNgn: 3000000, // TODO(client)
     priceBand: "From ₦3,000,000", // TODO(client)
     featured: false,
-    images: placeholderImages("Gilded Ivory Reception"),
+    images: eventImages("gilded-ivory-reception", "Gilded Ivory Reception"),
     whatsappTopic: "Gilded Ivory Reception (Wedding)",
   },
   {
@@ -88,7 +87,7 @@ export const events: EventItem[] = [
     startingFromNgn: 2500000, // TODO(client)
     priceBand: "From ₦2,500,000", // TODO(client)
     featured: true,
-    images: placeholderImages("Garden Pavilion Ceremony"),
+    images: eventImages("garden-pavilion-ceremony", "Garden Pavilion Ceremony"),
     whatsappTopic: "Garden Pavilion Ceremony (Wedding)",
   },
   {
@@ -110,7 +109,7 @@ export const events: EventItem[] = [
     startingFromNgn: 4000000, // TODO(client)
     priceBand: "From ₦4,000,000", // TODO(client)
     featured: false,
-    images: placeholderImages("Heritage Gold Stage"),
+    images: eventImages("heritage-gold-stage", "Heritage Gold Stage"),
     whatsappTopic: "Heritage Gold Stage (Wedding)",
   },
   {
@@ -132,7 +131,7 @@ export const events: EventItem[] = [
     startingFromNgn: 2800000, // TODO(client)
     priceBand: "From ₦2,800,000", // TODO(client)
     featured: true,
-    images: placeholderImages("Obsidian Gala Night"),
+    images: eventImages("obsidian-gala-night", "Obsidian Gala Night"),
     whatsappTopic: "Obsidian Gala Night (Corporate)",
   },
   {
@@ -154,7 +153,7 @@ export const events: EventItem[] = [
     startingFromNgn: 1800000, // TODO(client)
     priceBand: "From ₦1,800,000", // TODO(client)
     featured: false,
-    images: placeholderImages("Minimal Launch Stage"),
+    images: eventImages("minimal-launch-stage", "Minimal Launch Stage"),
     whatsappTopic: "Minimal Launch Stage (Corporate)",
   },
   {
@@ -176,7 +175,7 @@ export const events: EventItem[] = [
     startingFromNgn: 2400000, // TODO(client)
     priceBand: "From ₦2,400,000", // TODO(client)
     featured: false,
-    images: placeholderImages("Crystal Awards Evening"),
+    images: eventImages("crystal-awards-evening", "Crystal Awards Evening"),
     whatsappTopic: "Crystal Awards Evening (Corporate)",
   },
   {
@@ -198,7 +197,7 @@ export const events: EventItem[] = [
     startingFromNgn: 800000, // TODO(client)
     priceBand: "From ₦800,000", // TODO(client)
     featured: true,
-    images: placeholderImages("Candlelit Milestone Dinner"),
+    images: eventImages("candlelit-milestone-dinner", "Candlelit Milestone Dinner"),
     whatsappTopic: "Candlelit Milestone Dinner (Private Dinner)",
   },
   {
@@ -220,7 +219,7 @@ export const events: EventItem[] = [
     startingFromNgn: 900000, // TODO(client)
     priceBand: "From ₦900,000", // TODO(client)
     featured: false,
-    images: placeholderImages("Garden Birthday Brunch"),
+    images: eventImages("garden-birthday-brunch", "Garden Birthday Brunch"),
     whatsappTopic: "Garden Birthday Brunch (Private Dinner)",
   },
   {
@@ -242,7 +241,7 @@ export const events: EventItem[] = [
     startingFromNgn: 1100000, // TODO(client)
     priceBand: "From ₦1,100,000", // TODO(client)
     featured: false,
-    images: placeholderImages("Rooftop Soirée"),
+    images: eventImages("rooftop-soiree", "Rooftop Soirée"),
     whatsappTopic: "Rooftop Soirée (Private Dinner)",
   },
   {
@@ -264,7 +263,7 @@ export const events: EventItem[] = [
     startingFromNgn: 1200000, // TODO(client)
     priceBand: "From ₦1,200,000", // TODO(client)
     featured: true,
-    images: placeholderImages("Soft White Naming Ceremony"),
+    images: eventImages("soft-white-naming", "Soft White Naming Ceremony"),
     whatsappTopic: "Soft White Naming Ceremony (Milestone)",
   },
   {
@@ -286,7 +285,7 @@ export const events: EventItem[] = [
     startingFromNgn: 1300000, // TODO(client)
     priceBand: "From ₦1,300,000", // TODO(client)
     featured: true,
-    images: placeholderImages("Emerald Graduation Reception"),
+    images: eventImages("emerald-graduation-reception", "Emerald Graduation Reception"),
     whatsappTopic: "Emerald Graduation Reception (Milestone)",
   },
   {
@@ -308,7 +307,7 @@ export const events: EventItem[] = [
     startingFromNgn: 1000000, // TODO(client)
     priceBand: "From ₦1,000,000", // TODO(client)
     featured: false,
-    images: placeholderImages("Milestone Garden Party"),
+    images: eventImages("milestone-garden-party", "Milestone Garden Party"),
     whatsappTopic: "Milestone Garden Party (Milestone)",
   },
   {
@@ -330,7 +329,7 @@ export const events: EventItem[] = [
     startingFromNgn: null,
     priceBand: "Enquire for pricing",
     featured: false,
-    images: placeholderImages("Quiet Tribute in White"),
+    images: eventImages("quiet-tribute-white", "Quiet Tribute in White"),
     whatsappTopic: "Quiet Tribute in White (Memorial)",
   },
   {
@@ -352,7 +351,7 @@ export const events: EventItem[] = [
     startingFromNgn: null,
     priceBand: "Enquire for pricing",
     featured: false,
-    images: placeholderImages("Evening of Remembrance"),
+    images: eventImages("evening-of-remembrance", "Evening of Remembrance"),
     whatsappTopic: "Evening of Remembrance (Memorial)",
   },
 ];

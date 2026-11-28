@@ -479,9 +479,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Confirm no photograph shows people unless the brief allowed it, no text/watermarks, and the set is visually consistent.
 
 **Done when:**
-- [ ] `scripts/check-images.mjs` passes; no placeholder files or references remain.
-- [ ] All images use `next/image` with alt text; LCP image prioritized.
-- [ ] Verified at 390 / 768 / 1440.
+- [x] `scripts/check-images.mjs` passes; no placeholder files or references remain.
+- [x] All images use `next/image` with alt text; LCP image prioritized.
+- [x] Verified at 390 / 768 / 1440.
 
 ---
 

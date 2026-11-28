@@ -1,6 +1,6 @@
 import type { PastEvent } from "@/types";
 
-// TODO(client): replace placeholder past events and imagery at T19 with verified studio commissions.
+// TODO(client): replace placeholder past-event specifics (titles/dates) with verified studio commissions before launch.
 export const pastEvents: PastEvent[] = [
   {
     id: "past-1",
@@ -10,7 +10,7 @@ export const pastEvents: PastEvent[] = [
     guestScale: "450 guests",
     season: "Dry Season",
     image: {
-      src: "/images/_placeholders/stage-focal.svg", // TODO(client): replace at T19
+      src: "/images/past-events/01-ballroom-wedding.webp",
       alt: "Emerald and ivory ballroom wedding reception stage and dining tables",
       width: 1200,
       height: 896,
@@ -26,7 +26,7 @@ export const pastEvents: PastEvent[] = [
     guestScale: "320 guests",
     season: "Q4 Gala",
     image: {
-      src: "/images/_placeholders/lighting-ceiling.svg", // TODO(client): replace at T19
+      src: "/images/past-events/02-corporate-gala.webp",
       alt: "Midnight and brass corporate gala room with pin-spot table lighting",
       width: 1200,
       height: 896,
@@ -42,7 +42,7 @@ export const pastEvents: PastEvent[] = [
     guestScale: "40 guests",
     season: "Evening",
     image: {
-      src: "/images/_placeholders/tablescapes.svg", // TODO(client): replace at T19
+      src: "/images/past-events/03-private-dinner.webp",
       alt: "Long candlelit private dinner table with brass candlesticks and ivory florals",
       width: 1200,
       height: 896,
@@ -58,7 +58,7 @@ export const pastEvents: PastEvent[] = [
     guestScale: "120 guests",
     season: "Morning",
     image: {
-      src: "/images/_placeholders/florals.svg", // TODO(client): replace at T19
+      src: "/images/past-events/04-naming-ceremony.webp",
       alt: "Soft white and sage floral arch for a family naming reception",
       width: 1200,
       height: 896,
@@ -74,7 +74,7 @@ export const pastEvents: PastEvent[] = [
     guestScale: "90 guests",
     season: "Summer",
     image: {
-      src: "/images/_placeholders/entrance-details.svg", // TODO(client): replace at T19
+      src: "/images/past-events/05-graduation-reception.webp",
       alt: "Emerald and ivory graduation reception entrance and dining tables",
       width: 1200,
       height: 896,
@@ -90,7 +90,7 @@ export const pastEvents: PastEvent[] = [
     guestScale: "180 guests",
     season: "Evening",
     image: {
-      src: "/images/_placeholders/stage-focal.svg", // TODO(client): replace at T19
+      src: "/images/past-events/06-memorial-service.webp",
       alt: "Calm white floral tribute and soft candlelight in a memorial hall",
       width: 1200,
       height: 896,

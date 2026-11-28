@@ -144,8 +144,8 @@ export const venueWalkthroughs: VenueWalkthrough[] = [
     venueType: "Up to 800 guests",
     description:
       "Full emerald and ivory ballroom build with suspended floral canopy and brass candelabras.",
-    panoramaSrc: "/images/_placeholders/stage-focal.svg", // TODO(client): replace at T19
-    previewSrc: "/images/_placeholders/stage-focal.svg", // TODO(client): replace at T19
+    panoramaSrc: "/images/studio/360/grand-ballroom.webp",
+    previewSrc: "/images/studio/360/grand-ballroom.webp",
   },
   {
     id: "garden-pavilion",
@@ -153,8 +153,8 @@ export const venueWalkthroughs: VenueWalkthrough[] = [
     venueType: "100–300 guests",
     description:
       "Open-air ceremony and reception pavilion with sheer linen draping and white garden florals.",
-    panoramaSrc: "/images/_placeholders/florals.svg", // TODO(client): replace at T19
-    previewSrc: "/images/_placeholders/florals.svg", // TODO(client): replace at T19
+    panoramaSrc: "/images/studio/360/garden-pavilion.webp",
+    previewSrc: "/images/studio/360/garden-pavilion.webp",
   },
   {
     id: "intimate-dining-room",
@@ -162,7 +162,7 @@ export const venueWalkthroughs: VenueWalkthrough[] = [
     venueType: "20–60 guests",
     description:
       "Private candlelit salon with a single long banquet table and tailored brass tableware.",
-    panoramaSrc: "/images/_placeholders/tablescapes.svg", // TODO(client): replace at T19
-    previewSrc: "/images/_placeholders/tablescapes.svg", // TODO(client): replace at T19
+    panoramaSrc: "/images/studio/360/intimate-dining-room.webp",
+    previewSrc: "/images/studio/360/intimate-dining-room.webp",
   },
 ];
