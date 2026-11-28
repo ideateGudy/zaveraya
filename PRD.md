@@ -337,9 +337,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Do not install `three` in this task.
 
 **Done when:**
-- [ ] Every option changes the preview and summary; the WhatsApp message contains all five choices.
-- [ ] Fully usable by keyboard; `aria-live` summary updates; verified at 390 / 768 / 1440.
-- [ ] No Three.js in the bundle.
+- [x] Every option changes the preview and summary; the WhatsApp message contains all five choices.
+- [x] Fully usable by keyboard; `aria-live` summary updates; verified at 390 / 768 / 1440.
+- [x] No Three.js in the bundle.
 
 ---
 
