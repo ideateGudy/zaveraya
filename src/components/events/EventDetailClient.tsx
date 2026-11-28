@@ -253,7 +253,7 @@ export function EventDetailClient({ event, related }: EventDetailClientProps) {
             </div>
             <Link
               href={`/events?type=${event.eventType}`}
-              className="inline-flex items-center min-h-[44px] text-sm font-medium text-[color:var(--emerald-ink)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus)] rounded-sm"
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-2 whitespace-nowrap text-sm font-medium text-[color:var(--emerald-ink)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus)] rounded-sm"
             >
               View all
             </Link>

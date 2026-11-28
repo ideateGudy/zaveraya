@@ -538,9 +538,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Fix every failure found, re-run, and record results in `docs/QA.md`.
 
 **Done when:**
-- [ ] `scripts/qa.mjs` passes at all three widths in light and dark with zero console errors and zero horizontal overflow.
-- [ ] Lighthouse mobile LCP under 2.5 s and CLS under 0.1 on the four checked routes; axe has no serious/critical issues.
-- [ ] `docs/QA.md` records results; `lint`, `typecheck` and `build` pass.
+- [x] `scripts/qa.mjs` passes at all three widths in light and dark with zero console errors and zero horizontal overflow.
+- [x] Lighthouse mobile LCP under 2.5 s and CLS under 0.1 on the four checked routes; axe has no serious/critical issues.
+- [x] `docs/QA.md` records results; `lint`, `typecheck` and `build` pass.
 
 ---
 

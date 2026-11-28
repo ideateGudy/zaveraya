@@ -45,7 +45,7 @@ export default function EventsPage() {
 
       <Suspense
         fallback={
-          <div className="py-12 text-sm text-[color:var(--ink-muted)]">
+          <div className="min-h-[1100px] py-12 text-sm text-[color:var(--ink-muted)]">
             Loading catalogue…
           </div>
         }

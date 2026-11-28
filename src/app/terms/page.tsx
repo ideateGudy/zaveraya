@@ -111,7 +111,7 @@ export default function TermsPage() {
           Questions? Email{" "}
           <a
             href={`mailto:${siteConfig.email}`}
-            className="underline text-[color:var(--emerald-ink)]"
+            className="inline-flex items-center min-h-[44px] underline text-[color:var(--emerald-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus)] rounded-sm"
           >
             {siteConfig.email}
           </a>

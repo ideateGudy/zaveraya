@@ -28,7 +28,7 @@ export default function StudioPage() {
 
       <Suspense
         fallback={
-          <div className="py-12 text-sm text-[color:var(--ink-muted)]">
+          <div className="min-h-[900px] py-12 text-sm text-[color:var(--ink-muted)]">
             Loading studio…
           </div>
         }
