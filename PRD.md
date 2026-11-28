@@ -275,9 +275,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Section placed on the home page after "How we work".
 
 **Done when:**
-- [ ] Section video encoded with zero P/B frames and within budgets (or the missing-file stop was reported).
-- [ ] Scrubs forward and backward smoothly at 390 / 768 / 1440; downstream sections have correct positions after the pin.
-- [ ] Reduced-motion and error fallbacks work; no StrictMode leaks.
+- [x] Section video encoded with zero P/B frames and within budgets (or the missing-file stop was reported).
+- [x] Scrubs forward and backward smoothly at 390 / 768 / 1440; downstream sections have correct positions after the pin.
+- [x] Reduced-motion and error fallbacks work; no StrictMode leaks.
 
 ---
 

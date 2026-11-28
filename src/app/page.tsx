@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/hero/HeroSection";
 import { OccasionsSection } from "@/components/home/OccasionsSection";
 import { WhatWeDoSection } from "@/components/home/WhatWeDoSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
+import { ScrollVideoSection } from "@/components/showcase/ScrollVideoSection";
 import { PricingGuidanceSection } from "@/components/home/PricingGuidanceSection";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function HomePage() {
       <OccasionsSection />
       <WhatWeDoSection />
       <ProcessSection />
+      <ScrollVideoSection />
       <PricingGuidanceSection />
     </div>
   );
