@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "ZAVÉRAYA's privacy policy under the Nigeria Data Protection Act 2023 (NDPA).",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

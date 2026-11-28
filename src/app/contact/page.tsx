@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Reach ZAVÉRAYA by WhatsApp, email or book a discovery call to discuss your upcoming event.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

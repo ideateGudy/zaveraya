@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { CookieNotice } from "@/components/layout/CookieNotice";
 import { RouteTransition } from "@/components/layout/RouteTransition";
+import { JsonLd } from "@/components/seo/JsonLd";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -31,6 +32,50 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  openGraph: {
+    type: "website",
+    locale: "en_NG",
+    siteName: siteConfig.brandName,
+    title: `${siteConfig.brandName} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    images: [
+      {
+        url: "/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.brandName} — ${siteConfig.tagline}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.brandName} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    images: ["/images/og-image.jpg"],
+  },
+};
+
+// TODO(client): confirm domain, address, and socials in src/config/site.ts before launch.
+// NOTE: Do NOT add AggregateRating or Review JSON-LD while reviews[].isPlaceholder is true.
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: siteConfig.brandName,
+  description: siteConfig.description,
+  url: siteConfig.url,
+  telephone: siteConfig.phone,
+  email: siteConfig.email,
+  areaServed: ["Lagos", "Abuja", "Nigeria"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lagos & Abuja", // TODO(client): replace with verified street address
+    addressCountry: "NG",
+  },
+  sameAs: [
+    siteConfig.socials.instagram,
+    siteConfig.socials.pinterest,
+    siteConfig.socials.tiktok,
+  ],
 };
 
 const themeInitScript = `
@@ -87,6 +132,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <FloatingWhatsApp />
         <CookieNotice />
+        <JsonLd data={localBusinessJsonLd} />
       </body>
     </html>
   );

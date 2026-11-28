@@ -2,14 +2,30 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { faqs } from "@/data/faq";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { PastEventsSection } from "@/components/shared/PastEventsSection";
 import { FaqSection } from "@/components/shared/FaqSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
   title: "About ZAVÉRAYA",
   description:
     "Learn about ZAVÉRAYA — our studio philosophy, in-house production team, and how we stage every occasion with equal care.",
+  alternates: { canonical: "/about" },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
 };
 
 const VALUES = [
@@ -30,6 +46,7 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <div>
+      <JsonLd data={faqJsonLd} />
       {/* Story & Values */}
       <section className="pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="max-w-3xl mb-14">

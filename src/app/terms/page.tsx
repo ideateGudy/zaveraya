@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Booking Terms",
   description:
     "ZAVÉRAYA booking terms and conditions for event decoration and production services.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

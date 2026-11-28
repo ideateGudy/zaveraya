@@ -517,8 +517,8 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Verify with the built output (`view-source` or fetch of the HTML) that tags are present, and validate the JSON-LD parses.
 
 **Done when:**
-- [ ] Every route has unique metadata, canonical and social tags; sitemap and robots work.
-- [ ] JSON-LD present and valid; no fake ratings.
+- [x] Every route has unique metadata, canonical and social tags; sitemap and robots work.
+- [x] JSON-LD present and valid; no fake ratings.
 
 ---
 

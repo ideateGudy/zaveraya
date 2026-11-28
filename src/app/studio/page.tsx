@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Studio & Configurator",
   description:
     "Design your occasion in the ZAVÉRAYA virtual studio — choose palette, florals, lighting and guest layout.",
+  alternates: { canonical: "/studio" },
 };
 
 export default function StudioPage() {
