@@ -174,9 +174,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Stub pages for all routes so navigation works (a heading and short text each).
 
 **Done when:**
-- [ ] All routes navigable; header, footer, theme toggle, floating WhatsApp, cookie notice work at 390 / 768 / 1440.
-- [ ] Menu, cookie notice and theme toggle fully keyboard-operable.
-- [ ] Footer year renders without `new Date()` in a normal Server Component.
+- [x] All routes navigable; header, footer, theme toggle, floating WhatsApp, cookie notice work at 390 / 768 / 1440.
+- [x] Menu, cookie notice and theme toggle fully keyboard-operable.
+- [x] Footer year renders without `new Date()` in a normal Server Component.
 
 ---
 

@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { siteConfig } from "@/config/site";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { CookieNotice } from "@/components/layout/CookieNotice";
+import { RouteTransition } from "@/components/layout/RouteTransition";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -24,6 +30,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.brandName}`,
   },
   description: siteConfig.description,
+  metadataBase: new URL(siteConfig.url),
 };
 
 const themeInitScript = `
@@ -51,7 +58,30 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-[color:var(--surface-base)] text-[color:var(--text-primary)]">
+        {/* Skip to main content */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[color:var(--emerald)] focus:text-white focus:font-medium focus:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--emerald)]"
+        >
+          Skip to main content
+        </a>
+
+        <Suspense fallback={null}>
+          <Header />
+        </Suspense>
+
+        <main id="main" className="flex-1 flex flex-col min-w-0">
+          <Suspense fallback={null}>
+            <RouteTransition />
+          </Suspense>
+          {children}
+        </main>
+
+        <Footer />
+        <FloatingWhatsApp />
+        <CookieNotice />
+      </body>
     </html>
   );
 }
