@@ -237,9 +237,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Tiles use temporary placeholder imagery from the catalogue (replaced at T19) and image `alt` text.
 
 **Done when:**
-- [ ] Both sections render correctly in light and dark at 390 / 768 / 1440.
-- [ ] Tiles link to the filtered catalogue; counts are computed from data.
-- [ ] Reveals use `revealOnScroll()`; nothing stays at `opacity: 0` after client-side navigation.
+- [x] Both sections render correctly in light and dark at 390 / 768 / 1440.
+- [x] Tiles link to the filtered catalogue; counts are computed from data.
+- [x] Reveals use `revealOnScroll()`; nothing stays at `opacity: 0` after client-side navigation.
 
 ---
 
