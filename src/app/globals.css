@@ -1,1 +1,195 @@
 @import "tailwindcss";
+
+/*
+ * ZAVÉRAYA Design Tokens & WCAG AA Contrast Ratios (verified via scripts/check-contrast.mjs)
+ *
+ * Minimal nudges from starting-point palette to pass WCAG AA everywhere:
+ * - Light --brass: #B08D4F -> #A68242 (3.31:1 on #FAF6EE, passes 3:1 large text / UI)
+ * - Dark --emerald: #2E8B6A -> #247A5B (5.24:1 with #FFFFFF text, passes 4.5:1 normal text)
+ *
+ * Verified ratios:
+ * - Light: ink/surface 15.41:1 | ink/elevated 16.22:1 | ink/muted 13.86:1
+ *          ink-muted/surface 6.78:1 | emerald-on/emerald 12.16:1 | emerald-ink/surface 11.28:1
+ *          brass-ink/surface 6.90:1 | brass(UI)/surface 3.31:1
+ * - Dark:  ink/surface 15.84:1 | ink/elevated 14.48:1 | ink/muted 12.97:1
+ *          ink-muted/surface 10.11:1 | emerald-on/emerald 5.24:1 | emerald-ink/surface 10.52:1
+ *          brass-ink/surface 11.45:1 | brass(UI)/surface 8.08:1
+ * - Band:  band-ink/band 16.36:1 | band-ink/elevated 14.68:1 | band-ink-muted/band 10.44:1
+ *          band-brass/band 8.35:1
+ */
+
+:root {
+  --surface: #FAF6EE;
+  --surface-elevated: #FFFCF6;
+  --surface-muted: #F0EADD;
+  --ink: #14211C;
+  --ink-muted: #4A5A52;
+  --border: #DDD5C3;
+  --emerald: #0F3D2E;
+  --emerald-on: #FFFFFF;
+  --emerald-ink: #0F3D2E;
+  --brass: #A68242;
+  --brass-ink: #6B5120;
+  --focus: #0F3D2E;
+
+  /* Fixed dark architectural bands (light & dark modes) */
+  --band: #06120D;
+  --band-elevated: #0D1F18;
+  --band-ink: #F3EDE0;
+  --band-ink-muted: #B9C2BA;
+  --band-border: #1F3A2E;
+  --band-brass: #C9A762;
+
+  /* Fluid typography scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+  --text-hero: clamp(2.75rem, 1.8rem + 5vw, 6.5rem);
+
+  /* Layout & elevation */
+  --container-max: 80rem;
+  --container-pad: clamp(1rem, 4vw, 3rem);
+  --section-py: clamp(4rem, 8vw, 8rem);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+html.dark {
+  --surface: #0A1612;
+  --surface-elevated: #10201A;
+  --surface-muted: #162A22;
+  --ink: #F3EDE0;
+  --ink-muted: #B9C2BA;
+  --border: #243A30;
+  --emerald: #247A5B;
+  --emerald-on: #FFFFFF;
+  --emerald-ink: #8FD1B5;
+  --brass: #C9A762;
+  --brass-ink: #E3C98F;
+  --focus: #E3C98F;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-emerald: var(--emerald);
+  --color-emerald-on: var(--emerald-on);
+  --color-emerald-ink: var(--emerald-ink);
+  --color-brass: var(--brass);
+  --color-brass-ink: var(--brass-ink);
+  --color-focus: var(--focus);
+
+  --color-band: var(--band);
+  --color-band-elevated: var(--band-elevated);
+  --color-band-ink: var(--band-ink);
+  --color-band-ink-muted: var(--band-ink-muted);
+  --color-band-border: var(--band-border);
+  --color-band-brass: var(--band-brass);
+
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.text-display-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.text-display-2xl {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.text-display-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Global accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--emerald);
+  color: var(--emerald-on);
+}
+
+/* 5px custom brass scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--brass);
+  border-radius: 9999px;
+}
+
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brass) transparent;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

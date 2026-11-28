@@ -22,6 +22,7 @@ Recorded at T0 from `npm ls --depth=0` and `npm view <pkg> version`.
 | `typescript` | `5.9.3` | `strict: true`, `tsc --noEmit` |
 | `eslint` | `9.39.5` | Flat config (`eslint.config.mjs`) |
 | `eslint-config-next` | `16.4.6` | `core-web-vitals` + `typescript` presets |
+| `playwright` | `1.65.1` | Browser verification & QA (`scripts/qa.mjs` at T22) |
 | `@types/node` | `20.19.43` | Node types |
 | `@types/react` | `19.3.3` | React 19 types |
 | `@types/react-dom` | `19.3.0` | React DOM 19 types |
@@ -44,3 +45,10 @@ From `node_modules/next/dist/docs/01-app/02-guides/upgrading/version-16.md` and 
    - `next lint` is removed in favour of the `eslint` CLI (`eslint.config.mjs`). `.agent/**` is excluded in both `eslint.config.mjs` and `tsconfig.json`.
 6. **Smooth scrolling:**
    - Add `data-scroll-behavior="smooth"` to `<html>` whenever `scroll-behavior: smooth` is set in `globals.css`.
+
+## WCAG AA Contrast Adjustments (T2)
+
+Verified via `scripts/check-contrast.mjs`:
+- Light `--brass` nudged `#B08D4F` → `#A68242` (3.31:1 on `#FAF6EE`, passing 3:1 large text/UI).
+- Dark `--emerald` nudged `#2E8B6A` → `#247A5B` (5.24:1 with `#FFFFFF` text, passing 4.5:1 normal text).
+- All remaining pairs pass 4.5:1+ (body) and 3.0:1+ (UI/large).

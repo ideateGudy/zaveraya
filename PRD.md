@@ -129,10 +129,10 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - A temporary token showcase page at `/_tokens` (delete before T22) displaying every colour, type size and component state in both modes.
 
 **Done when:**
-- [ ] Light and dark tokens render correctly with no flash; contrast checked and recorded.
-- [ ] Fonts load; É renders in Cormorant.
-- [ ] 5px brass scrollbar in Chromium and Firefox; smooth scroll attribute set.
-- [ ] `revealOnScroll()` exists and is the only reveal helper.
+- [x] Light and dark tokens render correctly with no flash; contrast checked and recorded.
+- [x] Fonts load; É renders in Cormorant.
+- [x] 5px brass scrollbar in Chromium and Firefox; smooth scroll attribute set.
+- [x] `revealOnScroll()` exists and is the only reveal helper.
 
 ---
 
