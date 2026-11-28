@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Logo } from "@/components/brand/Logo";
 
 const paletteTokens = [
   { name: "--surface", css: "bg-surface", text: "text-ink" },
@@ -104,6 +105,47 @@ export default function TokensShowcasePage() {
           <p className="max-w-prose text-band-ink-muted">
             Used for the hero, showcase video section, closing CTA band, and footer.
           </p>
+        </section>
+
+        {/* Logo system test row (T3) */}
+        <section className="space-y-6">
+          <p className="text-eyebrow text-ink-muted">Logo System · Mark, Wordmark &amp; Lockup</p>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="space-y-4 rounded-[4px] border border-border bg-surface-elevated p-6">
+              <p className="text-xs font-semibold text-ink-muted">Surface (tone=&quot;auto&quot;)</p>
+              <div className="flex flex-wrap items-center gap-6">
+                <Logo variant="mark" className="h-6" />
+                <Logo variant="mark" className="h-8" />
+                <Logo variant="mark" className="h-16" />
+              </div>
+              <div className="flex flex-wrap items-center gap-6">
+                <Logo variant="wordmark" className="h-6" />
+                <Logo variant="lockup" className="h-8" />
+                <Logo variant="lockup" className="h-10" />
+              </div>
+            </div>
+
+            <div className="space-y-4 rounded-[4px] border border-band-border bg-band p-6">
+              <p className="text-xs font-semibold text-band-ink-muted">Dark Band (tone=&quot;light&quot;)</p>
+              <div className="flex flex-wrap items-center gap-6">
+                <Logo tone="light" variant="mark" className="h-6" />
+                <Logo tone="light" variant="mark" className="h-8" />
+                <Logo tone="light" variant="mark" className="h-16" />
+              </div>
+              <div className="flex flex-wrap items-center gap-6">
+                <Logo tone="light" variant="wordmark" className="h-6" />
+                <Logo tone="light" variant="lockup" className="h-8" />
+                <Logo tone="light" variant="lockup" className="h-10" />
+              </div>
+            </div>
+          </div>
+          <div className="rounded-[4px] border border-border bg-[#FAF6EE] p-6">
+            <p className="text-xs font-semibold text-[#4A5A52]">Forced Light Surface (tone=&quot;dark&quot;, 160px mark)</p>
+            <div className="mt-4 flex flex-wrap items-center gap-8">
+              <Logo tone="dark" variant="mark" className="h-[160px]" />
+              <Logo tone="dark" variant="lockup" className="h-10" />
+            </div>
+          </div>
         </section>
       </div>
     </main>

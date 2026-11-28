@@ -151,9 +151,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Add a logo test row to `/_tokens`: all variants and tones at 24, 32, 64 and 160px on light, dark and band backgrounds.
 
 **Done when:**
-- [ ] Lockup, mark and wordmark render in all tones; mark legible at 24px.
-- [ ] Favicon and apple icon generated from the mark.
-- [ ] Logo visible and correct in light, dark and dark bands.
+- [x] Lockup, mark and wordmark render in all tones; mark legible at 24px.
+- [x] Favicon and apple icon generated from the mark.
+- [x] Logo visible and correct in light, dark and dark bands.
 
 ---
 
