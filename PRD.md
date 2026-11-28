@@ -378,9 +378,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Add a redirect from `/gallery` to `/studio#walkthroughs` in `next.config.ts` (permanent), so old links keep working.
 
 **Done when:**
-- [ ] Three walkthroughs open and navigate by mouse, touch and keyboard.
-- [ ] Fallback works without WebGL; `/gallery` redirects to the walkthroughs tab.
-- [ ] No console errors; verified at 390 / 768 / 1440.
+- [x] Three walkthroughs open and navigate by mouse, touch and keyboard.
+- [x] Fallback works without WebGL; `/gallery` redirects to the walkthroughs tab.
+- [x] No console errors; verified at 390 / 768 / 1440.
 
 ---
 

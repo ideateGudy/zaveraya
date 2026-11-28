@@ -4,12 +4,13 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowUpRight, Box, RotateCcw } from "lucide-react";
-import { studioOptions } from "@/data/studio-options";
+import { ArrowUpRight, Box, Compass, RotateCcw } from "lucide-react";
+import { studioOptions, venueWalkthroughs, type VenueWalkthrough } from "@/data/studio-options";
 import { events } from "@/data/events";
 import { shouldUseStaticFallback } from "@/lib/capability";
 import { gsap } from "@/lib/gsap";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WalkthroughViewerModal } from "@/components/studio/WalkthroughViewerModal";
 import type { StudioSelection } from "@/types";
 
 const StudioScene = dynamic(
@@ -57,6 +58,7 @@ export function StudioClient() {
   const [selection, setSelection] = useState<StudioSelection>(DEFAULT_SELECTION);
   const [contextLost, setContextLost] = useState(false);
   const [userMounted3D, setUserMounted3D] = useState(false);
+  const [activeWalkthrough, setActiveWalkthrough] = useState<VenueWalkthrough | null>(null);
 
   const staticFallback = useSyncExternalStore(
     () => () => {},
@@ -341,16 +343,56 @@ export function StudioClient() {
           id="panel-walkthroughs"
           role="tabpanel"
           aria-labelledby="tab-walkthroughs"
-          className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface-elevated)] p-8 sm:p-12 text-center"
+          className="space-y-8"
         >
-          <h2 className="font-[family-name:var(--font-display)] text-3xl font-medium text-[color:var(--ink)] mb-3">
-            360° Venue Walkthroughs
-          </h2>
-          <p className="text-sm text-[color:var(--ink-muted)] max-w-lg mx-auto">
-            Interactive panoramic venue walkthroughs are arriving at T14.
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {venueWalkthroughs.map((wt) => (
+              <article
+                key={wt.id}
+                className="flex flex-col rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface-elevated)] overflow-hidden"
+              >
+                <div className="relative aspect-[16/10] w-full bg-[color:var(--band)]">
+                  <Image
+                    src={wt.previewSrc}
+                    alt={`${wt.title} preview`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex-1 flex flex-col p-6 gap-2.5">
+                  <span className="text-xs uppercase tracking-[0.16em] text-[color:var(--brass-ink)] font-medium">
+                    {wt.venueType}
+                  </span>
+                  <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[color:var(--ink)]">
+                    {wt.title}
+                  </h2>
+                  <p className="text-sm text-[color:var(--ink-muted)] leading-relaxed flex-1">
+                    {wt.description}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveWalkthrough(wt)}
+                    className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[color:var(--emerald)] text-[color:var(--emerald-on)] text-sm font-medium min-h-[44px] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus)]"
+                  >
+                    <Compass className="w-4 h-4" aria-hidden="true" />
+                    <span>Open 360° view</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="text-xs text-[color:var(--ink-muted)] text-center">
+            Event photography is shown with the client&apos;s permission.
           </p>
         </div>
       )}
+
+      <WalkthroughViewerModal
+        walkthrough={activeWalkthrough}
+        onClose={() => setActiveWalkthrough(null)}
+      />
     </div>
   );
 }
