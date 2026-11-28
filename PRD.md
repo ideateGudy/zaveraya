@@ -195,10 +195,10 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Must survive React 19 StrictMode (effects twice) with no duplicate triggers or leaked listeners.
 
 **Done when:**
-- [ ] Both encode scripts and `docs/VIDEO.md` exist; hero encoded with zero P/B frames and within size budgets (or the missing-file stop was reported).
-- [ ] Hero scrubs forward and backward smoothly on desktop and mobile widths, with no StrictMode leaks.
-- [ ] Reduced-motion and video-error fallbacks show the end-frame poster, no pin.
-- [ ] Poster preload is in the head.
+- [x] Both encode scripts and `docs/VIDEO.md` exist; hero encoded with zero P/B frames and within size budgets (or the missing-file stop was reported).
+- [x] Hero scrubs forward and backward smoothly on desktop and mobile widths, with no StrictMode leaks.
+- [x] Reduced-motion and video-error fallbacks show the end-frame poster, no pin.
+- [x] Poster preload is in the head.
 
 ---
 
