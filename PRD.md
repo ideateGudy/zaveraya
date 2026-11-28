@@ -104,9 +104,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - `src/lib/events.ts`: pure functions `filterEvents({ eventType, paletteFamily, guestBand, query })`, `paginate(items, page, perPage = 9)`, `getFeaturedEvents()`, `getEventBySlug()`. Keep them small (ponytail rule).
 
 **Done when:**
-- [ ] All data files typed, no `any`; 15 events present with unique copy.
-- [ ] `buildWhatsAppUrl` and `formatNaira` produce correct output for sample inputs.
-- [ ] Every invented value is marked `TODO(client)`.
+- [x] All data files typed, no `any`; 15 events present with unique copy.
+- [x] `buildWhatsAppUrl` and `formatNaira` produce correct output for sample inputs.
+- [x] Every invented value is marked `TODO(client)`.
 
 ---
 
