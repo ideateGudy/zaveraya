@@ -218,9 +218,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Home page `src/app/page.tsx` renders `HeroSection` followed by a placeholder `<section data-hero-next>` marker.
 
 **Done when:**
-- [ ] Hero copy, CTAs and states work at 390 / 768 / 1440 with legible contrast.
-- [ ] Scroll cue button scrolls smoothly to `[data-hero-next]` and is keyboard-accessible.
-- [ ] No horizontal overflow; reduced-motion shows the final state statically.
+- [x] Hero copy, CTAs and states work at 390 / 768 / 1440 with legible contrast.
+- [x] Scroll cue button scrolls smoothly to `[data-hero-next]` and is keyboard-accessible.
+- [x] No horizontal overflow; reduced-motion shows the final state statically.
 
 ---
 
