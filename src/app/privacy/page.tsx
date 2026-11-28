@@ -1,68 +1,105 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "ZAVÉRAYA's privacy policy — how we collect, use and protect your personal data under the Nigeria Data Protection Act 2023.",
+    "ZAVÉRAYA's privacy policy under the Nigeria Data Protection Act 2023 (NDPA).",
 };
 
 export default function PrivacyPage() {
   return (
-    <div className="pt-24 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto py-16">
-      <h1 className="font-[var(--font-cormorant)] text-4xl md:text-5xl font-medium mb-6">
+    <div className="pt-24 sm:pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
+      <p className="text-xs uppercase tracking-[0.2em] text-[color:var(--brass-ink)] font-medium mb-3">
+        Legal
+      </p>
+      <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-medium mb-4 text-[color:var(--ink)]">
         Privacy Policy
       </h1>
-      <p className="text-[color:var(--text-secondary)] mb-4">
-        <strong>Last updated:</strong> January 2025 {/* TODO(client): confirm date before launch */}
+      <p className="text-sm text-[color:var(--ink-muted)] mb-8">
+        <strong>Last updated:</strong> November 2026 ·{" "}
+        {/* TODO(client): have counsel review before launch */}
+        <span>Draft pending legal counsel review before launch.</span>
       </p>
-      <div className="prose prose-sm max-w-none text-[color:var(--text-secondary)] space-y-6">
-        <p>
-          ZAVÉRAYA (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;)
-          operates the zaveraya.ng website. This policy explains how we collect,
-          use and protect personal data under the Nigeria Data Protection Act
-          2023 (NDPA).
-        </p>
-        <h2 className="font-[var(--font-cormorant)] text-2xl font-medium text-[color:var(--text-primary)]">
-          Data we collect
-        </h2>
-        <p>
-          We collect only the data you voluntarily provide: your name, email
-          address, phone number and event details when you contact us or submit
-          an enquiry form. We also collect standard server logs (IP address,
-          browser type, pages visited) for site security and performance.
-        </p>
-        <h2 className="font-[var(--font-cormorant)] text-2xl font-medium text-[color:var(--text-primary)]">
-          How we use it
-        </h2>
-        <p>
-          We use your data solely to respond to your enquiries, plan and
-          coordinate your event, and (with your consent) send updates about our
-          services. We do not sell or share your data with third parties for
-          advertising.
-        </p>
-        <h2 className="font-[var(--font-cormorant)] text-2xl font-medium text-[color:var(--text-primary)]">
-          Cookies
-        </h2>
-        <p>
-          We use essential cookies to keep the site working. With your consent,
-          we use analytics cookies to understand site usage. You can withdraw
-          consent at any time by clearing your browser cookies.
-        </p>
-        <h2 className="font-[var(--font-cormorant)] text-2xl font-medium text-[color:var(--text-primary)]">
-          Your rights
-        </h2>
-        <p>
-          Under the NDPA you have the right to access, correct or delete your
-          personal data. Contact us at{" "}
-          <a
-            href="mailto:hello@zaveraya.ng"
-            className="underline underline-offset-2 text-[color:var(--emerald)]"
-          >
-            hello@zaveraya.ng
-          </a>{" "}
-          to exercise these rights.
-        </p>
-        {/* TODO(client): legal review recommended before launch */}
+
+      <div className="space-y-8 text-sm sm:text-base text-[color:var(--ink-muted)] leading-relaxed">
+        <section className="space-y-2">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[color:var(--ink)]">
+            1. Overview &amp; what we store
+          </h2>
+          <p>
+            {siteConfig.brandName} (&ldquo;we&rdquo;, &ldquo;our&rdquo;,
+            &ldquo;us&rdquo;) operates {siteConfig.domain} in compliance with
+            the Nigeria Data Protection Act 2023 (NDPA). This website does not
+            store form submissions in a server-side database.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[color:var(--ink)]">
+            2. Enquiry &amp; WhatsApp message content
+          </h2>
+          <p>
+            When you submit an enquiry, discovery-call request, or studio
+            design, your entered details (name, email, WhatsApp number, event
+            details, and privacy preference) are formatted directly into a
+            WhatsApp message sent by you to our studio on{" "}
+            {siteConfig.whatsappDisplay}.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[color:var(--ink)]">
+            3. Cookies &amp; local storage
+          </h2>
+          <p>
+            We use essential browser storage solely to remember your theme
+            preference (light or dark) and your cookie-notice choice. No
+            non-essential analytics scripts are loaded without your explicit
+            consent.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[color:var(--ink)]">
+            4. Photography consent &amp; private events
+          </h2>
+          <p>
+            Event photography published on this site is shown with client
+            permission. If you select &ldquo;Keep my event private / no social
+            posting&rdquo;, our team will not photograph your event for
+            portfolio or social media use.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[color:var(--ink)]">
+            5. Retention &amp; your NDPA rights
+          </h2>
+          <p>
+            Messages received via WhatsApp or email are retained only as long as
+            needed to quote, produce, and administer your event, or as required
+            by Nigerian law. Under the NDPA, you have the right to access,
+            correct, or request deletion of your personal data, and to withdraw
+            consent at any time.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[color:var(--ink)]">
+            6. Contact for data requests
+          </h2>
+          <p>
+            To exercise your rights or ask questions about this policy, email{" "}
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="underline text-[color:var(--emerald-ink)]"
+            >
+              {siteConfig.email}
+            </a>{" "}
+            or message {siteConfig.whatsappDisplay}.
+          </p>
+        </section>
       </div>
     </div>
   );

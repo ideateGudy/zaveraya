@@ -441,8 +441,8 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Both legal pages are linked from the footer and the forms.
 
 **Done when:**
-- [ ] About, Past events, FAQ, Privacy and Terms render in light and dark at 390 / 768 / 1440.
-- [ ] Accordion and lightbox are keyboard-operable; legal drafts are flagged for review.
+- [x] About, Past events, FAQ, Privacy and Terms render in light and dark at 390 / 768 / 1440.
+- [x] Accordion and lightbox are keyboard-operable; legal drafts are flagged for review.
 
 ---
 
