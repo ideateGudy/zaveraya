@@ -400,9 +400,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Prices, hours and the address are `TODO(client)`.
 
 **Done when:**
-- [ ] Both modes validate, require consent, and open a correct WhatsApp message including the private-event answer.
-- [ ] Query-param preselection works; fully keyboard- and screen-reader-operable.
-- [ ] Verified at 390 / 768 / 1440 with long inputs and error states.
+- [x] Both modes validate, require consent, and open a correct WhatsApp message including the private-event answer.
+- [x] Query-param preselection works; fully keyboard- and screen-reader-operable.
+- [x] Verified at 390 / 768 / 1440 with long inputs and error states.
 
 ---
 
