@@ -5,9 +5,12 @@ import { OccasionsSection } from "@/components/home/OccasionsSection";
 import { WhatWeDoSection } from "@/components/home/WhatWeDoSection";
 import { FeaturedStylesSection } from "@/components/home/FeaturedStylesSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
-import { ScrollVideoSection } from "@/components/showcase/ScrollVideoSection";
-import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { PricingGuidanceSection } from "@/components/home/PricingGuidanceSection";
+import { ScrollVideoSection } from "@/components/showcase/ScrollVideoSection";
+import { PastEventsSection } from "@/components/shared/PastEventsSection";
+import { ReviewsSection } from "@/components/home/ReviewsSection";
+import { FaqSection } from "@/components/shared/FaqSection";
+import { CtaBandSection } from "@/components/home/CtaBandSection";
 
 export const metadata: Metadata = {
   title: siteConfig.brandName,
@@ -22,9 +25,12 @@ export default function HomePage() {
       <WhatWeDoSection />
       <FeaturedStylesSection />
       <ProcessSection />
-      <ScrollVideoSection />
-      <ReviewsSection />
       <PricingGuidanceSection />
+      <ScrollVideoSection />
+      <PastEventsSection />
+      <ReviewsSection />
+      <FaqSection />
+      <CtaBandSection />
     </div>
   );
 }

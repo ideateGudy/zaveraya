@@ -459,9 +459,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Review all copy for tone (no banned hype words), multi-occasion balance (no wedding-only assumptions), and the memorial tone.
 
 **Done when:**
-- [ ] The home page flows in the specified order at 390 / 768 / 1440 with only two pins.
-- [ ] Navigating away and back never leaves content hidden or the page blank.
-- [ ] Copy review complete.
+- [x] The home page flows in the specified order at 390 / 768 / 1440 with only two pins.
+- [x] Navigating away and back never leaves content hidden or the page blank.
+- [x] Copy review complete.
 
 ---
 
