@@ -1,14 +1,21 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowUpRight, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Box, RotateCcw } from "lucide-react";
 import { studioOptions } from "@/data/studio-options";
 import { events } from "@/data/events";
+import { shouldUseStaticFallback } from "@/lib/capability";
 import { gsap } from "@/lib/gsap";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { StudioSelection } from "@/types";
+
+const StudioScene = dynamic(
+  () => import("@/components/studio/StudioScene").then((m) => m.StudioScene),
+  { ssr: false }
+);
 
 const DEFAULT_SELECTION: StudioSelection = {
   occasion: "weddings",
@@ -48,6 +55,15 @@ export function StudioClient() {
       ? "walkthroughs"
       : "design";
   const [selection, setSelection] = useState<StudioSelection>(DEFAULT_SELECTION);
+  const [contextLost, setContextLost] = useState(false);
+  const [userMounted3D, setUserMounted3D] = useState(false);
+
+  const staticFallback = useSyncExternalStore(
+    () => () => {},
+    () => shouldUseStaticFallback({ contextLost }),
+    () => true
+  );
+  const show3D = !staticFallback && userMounted3D;
 
   // GSAP crossfade on option change (200-300ms)
   useEffect(() => {
@@ -156,28 +172,38 @@ export function StudioClient() {
           aria-labelledby="tab-design"
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
         >
-          {/* Left: Static preview stage */}
+          {/* Left: Interactive 3D stage or Static preview stage */}
           <div className="lg:col-span-7 flex flex-col gap-4">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--band)]">
-              <div ref={previewImgRef} className="absolute inset-0">
-                <Image
-                  src={previewSrc}
-                  alt={`${occasionMeta.label} preview in ${paletteMeta.label}`}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover"
+              {show3D ? (
+                <StudioScene
+                  selection={selection}
+                  onContextLost={() => setContextLost(true)}
+                  ariaLabel={`3D preview: ${summaryText}`}
                 />
-              </div>
+              ) : (
+                <>
+                  <div ref={previewImgRef} className="absolute inset-0">
+                    <Image
+                      src={previewSrc}
+                      alt={`${occasionMeta.label} preview in ${paletteMeta.label}`}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover"
+                    />
+                  </div>
 
-              {/* Lighting mood overlay */}
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 transition-colors duration-300 ${LIGHTING_TINTS[selection.lightingMood] ?? ""}`}
-              />
+                  {/* Lighting mood overlay */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 transition-colors duration-300 ${LIGHTING_TINTS[selection.lightingMood] ?? ""}`}
+                  />
+                </>
+              )}
 
               {/* Bottom caption */}
-              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-[#06120D]/90 via-[#06120D]/55 to-transparent text-[color:var(--band-ink)]">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-[#06120D]/90 via-[#06120D]/55 to-transparent text-[color:var(--band-ink)]">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   {paletteMeta.swatches.map((hex) => (
                     <span
@@ -198,6 +224,24 @@ export function StudioClient() {
                   {floralMeta.label} florals · {floralMeta.description}
                 </p>
               </div>
+            </div>
+
+            {/* 3D toggle or lightweight preview note */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              {staticFallback ? (
+                <p className="text-xs text-[color:var(--ink-muted)]">
+                  Showing the lightweight preview
+                </p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setUserMounted3D((v) => !v)}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[color:var(--border)] bg-[color:var(--surface-elevated)] text-sm font-medium min-h-[44px] text-[color:var(--ink)] hover:border-[color:var(--brass)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--focus)]"
+                >
+                  <Box className="w-4 h-4 text-[color:var(--brass-ink)]" aria-hidden="true" />
+                  <span>{show3D ? "Switch to lightweight preview" : "Start designing in 3D"}</span>
+                </button>
+              )}
             </div>
           </div>
 

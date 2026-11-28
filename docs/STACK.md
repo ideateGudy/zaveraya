@@ -12,6 +12,8 @@ Recorded at T0 from `npm ls --depth=0` and `npm view <pkg> version`.
 | `gsap` | `3.15.1` | Only animation library (ScrollTrigger registered once in `src/lib/gsap.ts`) |
 | `@gsap/react` | `2.1.2` | `useGSAP({ scope })` hook |
 | `lucide-react` | `1.83.0` | UI icons |
+| `three` | `0.187.0` | Procedural 3D scene for `/studio` only (installed at T13; chunk `239.4 KB` gzipped, `< 300 KB` budget) |
+| `@react-three/fiber` | `9.8.2` | React 19 renderer for Three.js on `/studio` (`frameloop="demand"`, `dpr={[1, 1.5]}`) |
 
 ## Dev Dependencies
 
@@ -26,8 +28,7 @@ Recorded at T0 from `npm ls --depth=0` and `npm view <pkg> version`.
 | `@types/node` | `20.19.43` | Node types |
 | `@types/react` | `19.3.3` | React 19 types |
 | `@types/react-dom` | `19.3.0` | React DOM 19 types |
-
-*(Note: `three` and `@react-three/fiber` are intentionally NOT installed yet; they will be added at T13.)*
+| `@types/three` | `0.187.0` | Three.js TypeScript types (added at T13) |
 
 ## Next.js 16 Guardrails & Breaking Changes
 

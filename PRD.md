@@ -359,9 +359,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - **Bundle check:** run the production build and confirm the three/r3f chunk is **under 300 KB gzipped** and absent from the main bundle and from every route except `/studio` (and the on-demand block). Record sizes in `docs/STACK.md`.
 
 **Done when:**
-- [ ] 3D scene responds to all five option groups; sync with the summary bar and WhatsApp message.
-- [ ] Static fallback engages under the capability gate and on context loss.
-- [ ] Studio chunk under 300 KB gzipped and not in other routes; no console errors; no scroll trapping on mobile.
+- [x] 3D scene responds to all five option groups; sync with the summary bar and WhatsApp message.
+- [x] Static fallback engages under the capability gate and on context loss.
+- [x] Studio chunk under 300 KB gzipped and not in other routes; no console errors; no scroll trapping on mobile.
 
 ---
 
