@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { gsap } from "@/lib/gsap";
 
 const STORAGE_KEY = "zaveraya-cookie-consent";
 
@@ -31,12 +32,21 @@ function notifyFloating(visible: boolean) {
 }
 
 export function CookieNotice() {
-  // Reads localStorage without calling setState inside useEffect
   const consent = useSyncExternalStore(subscribeConsent, getConsentClient, getConsentServer);
-  // Track manual dismiss in this session
   const [dismissed, setDismissed] = useState(false);
+  const noticeRef = useRef<HTMLDivElement>(null);
 
   const visible = !dismissed && consent === null;
+
+  useEffect(() => {
+    if (!visible || !noticeRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(
+      noticeRef.current,
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }
+    );
+  }, [visible]);
 
   function persist(decision: "accepted" | "declined") {
     try {
@@ -52,6 +62,7 @@ export function CookieNotice() {
 
   return (
     <div
+      ref={noticeRef}
       role="region"
       aria-label="Cookie notice"
       aria-live="polite"

@@ -1,8 +1,9 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
+import { gsap } from "@/lib/gsap";
 import {
   EVENT_TYPES,
   EVENT_TYPE_META,
@@ -22,6 +23,8 @@ export function EventsCatalogue() {
   const router = useRouter();
   const pathname = usePathname();
   const gridTopRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
 
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [lightboxState, setLightboxState] = useState<{
@@ -83,6 +86,20 @@ export function EventsCatalogue() {
   );
 
   const paginated = useMemo(() => paginate(filtered, activePage, 9), [filtered, activePage]);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (!gridRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(
+      gridRef.current,
+      { opacity: 0.65 },
+      { opacity: 1, duration: 0.25, ease: "power2.out", overwrite: "auto" }
+    );
+  }, [activeType, activePalette, activeGuests, activeQuery, activePage]);
 
   const hasActiveFilters =
     activeType !== "all" ||
@@ -315,6 +332,7 @@ export function EventsCatalogue() {
         </div>
       ) : (
         <div
+          ref={gridRef}
           id="events-grid"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >

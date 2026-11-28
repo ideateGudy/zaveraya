@@ -499,8 +499,8 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Audit: search for any animation exceeding 24px translate, 700 ms, or animating layout properties; fix.
 
 **Done when:**
-- [ ] All interactions stay within the motion budget; reduced-motion verified.
-- [ ] No route navigation leaves a blank `<main>` or stuck opacity.
+- [x] All interactions stay within the motion budget; reduced-motion verified.
+- [x] No route navigation leaves a blank `<main>` or stuck opacity.
 
 ---
 

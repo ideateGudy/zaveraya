@@ -50,7 +50,7 @@ export function FloatingWhatsApp() {
         pointerEvents: visible ? "auto" : "none",
       }}
       className={[
-        "fixed right-4 md:right-6 z-50 transition-all duration-300",
+        "fixed right-4 md:right-6 z-50 transition-transform transition-opacity duration-300",
         "inline-flex items-center gap-2 px-4 md:px-5 py-3 rounded-full",
         "bg-[#25D366] text-white font-medium text-sm shadow-lg shadow-black/20",
         "min-h-[52px] min-w-[52px]",

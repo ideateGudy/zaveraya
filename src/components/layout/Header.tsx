@@ -33,27 +33,35 @@ export function Header() {
     const overlay = overlayRef.current;
     if (!overlay) return;
 
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (menuOpen) {
       document.body.style.overflow = "hidden";
       overlay.style.display = "flex";
-      gsap.fromTo(
-        overlay,
-        { opacity: 0, y: -16 },
-        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }
-      );
-      // Move focus to first nav link
+      if (reduced) {
+        gsap.set(overlay, { opacity: 1, y: 0 });
+      } else {
+        gsap.fromTo(
+          overlay,
+          { opacity: 0, y: -16 },
+          { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }
+        );
+      }
       setTimeout(() => firstFocusRef.current?.focus(), 50);
     } else {
       document.body.style.overflow = "";
-      gsap.to(overlay, {
-        opacity: 0,
-        y: -16,
-        duration: 0.3,
-        ease: "power2.in",
-        onComplete: () => {
-          overlay.style.display = "none";
-        },
-      });
+      if (reduced) {
+        overlay.style.display = "none";
+      } else {
+        gsap.to(overlay, {
+          opacity: 0,
+          y: -16,
+          duration: 0.22,
+          ease: "power2.in",
+          onComplete: () => {
+            overlay.style.display = "none";
+          },
+        });
+      }
     }
   }, [menuOpen]);
 

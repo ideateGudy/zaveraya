@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { gsap } from "@/lib/gsap";
 import type { ImageRef } from "@/types";
 
 interface LightboxProps {
@@ -34,12 +35,24 @@ export function Lightbox({
     }
   }
 
-  // Focus management & body scroll lock
+  // Focus management, GSAP entrance & body scroll lock
   useEffect(() => {
     if (!open) return;
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    if (
+      dialogRef.current &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      gsap.fromTo(
+        dialogRef.current,
+        { opacity: 0, scale: 0.98 },
+        { opacity: 1, scale: 1, duration: 0.22, ease: "power2.out" }
+      );
+    }
+
     const t = setTimeout(() => closeBtnRef.current?.focus(), 20);
 
     return () => {

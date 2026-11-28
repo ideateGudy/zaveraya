@@ -111,10 +111,10 @@ export function EventCard({ event, onOpenLightbox }: EventCardProps) {
                   >
                     <span
                       className={[
-                        "block rounded-full transition-all duration-200",
+                        "block w-2 h-2 rounded-full transition-transform transition-opacity duration-200",
                         isActive
-                          ? "w-2.5 h-2.5 bg-[color:var(--band-brass)]"
-                          : "w-2 h-2 bg-white/60 hover:bg-white",
+                          ? "scale-125 bg-[color:var(--band-brass)]"
+                          : "bg-white/60 hover:bg-white",
                       ].join(" ")}
                     />
                   </button>
