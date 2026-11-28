@@ -256,8 +256,8 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Reveals through `revealOnScroll()` only.
 
 **Done when:**
-- [ ] Both blocks render at 390 / 768 / 1440 in light and dark.
-- [ ] Bands come from data, formatted with `formatNaira`; CTA opens a pre-filled WhatsApp message.
+- [x] Both blocks render at 390 / 768 / 1440 in light and dark.
+- [x] Bands come from data, formatted with `formatNaira`; CTA opens a pre-filled WhatsApp message.
 
 ---
 
