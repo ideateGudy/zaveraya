@@ -420,9 +420,9 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - Entry animation through `revealOnScroll()`.
 
 **Done when:**
-- [ ] Marquee loops seamlessly, pauses on hover/focus/touch, and has a working pause control.
-- [ ] Modal is accessible; Google pill uses the config link.
-- [ ] Verified at 390 / 768 / 1440; reduced-motion shows a static layout.
+- [x] Marquee loops seamlessly, pauses on hover/focus/touch, and has a working pause control.
+- [x] Modal is accessible; Google pill uses the config link.
+- [x] Verified at 390 / 768 / 1440; reduced-motion shows a static layout.
 
 ---
 

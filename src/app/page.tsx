@@ -6,6 +6,7 @@ import { WhatWeDoSection } from "@/components/home/WhatWeDoSection";
 import { FeaturedStylesSection } from "@/components/home/FeaturedStylesSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { ScrollVideoSection } from "@/components/showcase/ScrollVideoSection";
+import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { PricingGuidanceSection } from "@/components/home/PricingGuidanceSection";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function HomePage() {
       <FeaturedStylesSection />
       <ProcessSection />
       <ScrollVideoSection />
+      <ReviewsSection />
       <PricingGuidanceSection />
     </div>
   );
