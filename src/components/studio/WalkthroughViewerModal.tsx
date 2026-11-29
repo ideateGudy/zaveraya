@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
@@ -8,8 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
-  Compass,
-  Image as ImageIcon,
   Maximize2,
   Minimize2,
   RotateCcw,
@@ -17,24 +14,10 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import { PanoramaStage, ViewerModeControls } from "@/components/studio/PanoramaViewport";
 import { detectCapabilitySignals } from "@/lib/capability";
 import { gsap } from "@/lib/gsap";
 import type { VenueWalkthrough } from "@/data/studio-options";
-
-const WalkthroughPanorama3D = dynamic(
-  () =>
-    import("@/components/studio/WalkthroughPanorama3D").then(
-      (m) => m.WalkthroughPanorama3D
-    ),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-full flex items-center justify-center text-sm text-[color:var(--band-ink-muted)]">
-        Loading 360° room…
-      </div>
-    ),
-  }
-);
 
 let cachedBaseFallback: boolean | null = null;
 
@@ -71,7 +54,6 @@ export function WalkthroughViewerModal({
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
-  const draggingRef = useRef<{ x: number; y: number } | null>(null);
 
   const useFallback = useSyncExternalStore(
     () => () => {},
@@ -252,57 +234,14 @@ export function WalkthroughViewerModal({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Photo view vs 360° 3D view switcher */}
-            <div
-              role="group"
-              aria-label="Viewer mode"
-              className="inline-flex items-center rounded-full border border-white/20 p-0.5 bg-[#06120D]/60"
-            >
-              <button
-                type="button"
-                aria-pressed={viewMode === "photo"}
-                onClick={() => setViewMode("photo")}
-                className={[
-                  "inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]",
-                  viewMode === "photo"
-                    ? "bg-[color:var(--emerald)] text-white"
-                    : "text-white/80 hover:text-white",
-                ].join(" ")}
-              >
-                <ImageIcon className="w-4 h-4" aria-hidden="true" />
-                <span>Photo view</span>
-              </button>
-              <button
-                type="button"
-                aria-pressed={viewMode === "360"}
-                onClick={() => setViewMode("360")}
-                className={[
-                  "inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]",
-                  viewMode === "360"
-                    ? "bg-[color:var(--emerald)] text-white"
-                    : "text-white/80 hover:text-white",
-                ].join(" ")}
-              >
-                <Compass className="w-4 h-4" aria-hidden="true" />
-                <span>360° view</span>
-              </button>
-            </div>
-
-            {viewMode === "360" && (
-              <button
-                type="button"
-                aria-pressed={autoOrbit}
-                onClick={() => setAutoOrbit((v) => !v)}
-                className={[
-                  "inline-flex items-center gap-1.5 px-3.5 py-2 min-w-[44px] min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]",
-                  autoOrbit
-                    ? "bg-[color:var(--band-brass)] text-[#06120D]"
-                    : "border border-white/25 text-white hover:border-[color:var(--band-brass)]",
-                ].join(" ")}
-              >
-                <span>{autoOrbit ? "Auto Orbit: On" : "Auto Orbit: Off"}</span>
-              </button>
-            )}
+            <ViewerModeControls
+              is3D={viewMode === "360"}
+              label3D="360° view"
+              autoOrbit={autoOrbit}
+              onSelectPhoto={() => setViewMode("photo")}
+              onSelect3D={() => setViewMode("360")}
+              onToggleAutoOrbit={() => setAutoOrbit((v) => !v)}
+            />
 
             <button
               type="button"
@@ -335,52 +274,7 @@ export function WalkthroughViewerModal({
         </div>
 
         {/* Viewport stage */}
-        <div
-          className="relative flex-1 min-h-0 overflow-hidden touch-none cursor-grab active:cursor-grabbing select-none"
-          onPointerDown={(e) => {
-            draggingRef.current = { x: e.clientX, y: e.clientY };
-            setIsDragging(true);
-            try {
-              e.currentTarget.setPointerCapture(e.pointerId);
-            } catch {
-              // Ignore if synthetic pointer event
-            }
-          }}
-          onPointerMove={(e) => {
-            if (!draggingRef.current) return;
-            const dx = e.clientX - draggingRef.current.x;
-            const dy = e.clientY - draggingRef.current.y;
-            draggingRef.current = { x: e.clientX, y: e.clientY };
-            setLon((v) => v - dx * 0.25);
-            setLat((v) => Math.max(-85, Math.min(85, v + dy * 0.25)));
-          }}
-          onPointerUp={(e) => {
-            draggingRef.current = null;
-            setIsDragging(false);
-            try {
-              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                e.currentTarget.releasePointerCapture(e.pointerId);
-              }
-            } catch {
-              // Ignore
-            }
-          }}
-          onPointerCancel={(e) => {
-            draggingRef.current = null;
-            setIsDragging(false);
-            try {
-              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                e.currentTarget.releasePointerCapture(e.pointerId);
-              }
-            } catch {
-              // Ignore
-            }
-          }}
-          onWheel={(e) => {
-            e.preventDefault();
-            setFov((v) => Math.max(35, Math.min(90, v + e.deltaY * 0.04)));
-          }}
-        >
+        <div className="relative flex-1 min-h-0 overflow-hidden">
           {viewMode === "photo" && (
             /* Clean Photo View */
             <div className="relative w-full h-full flex items-center justify-center p-4 sm:p-6 bg-[#06120D]">
@@ -398,39 +292,45 @@ export function WalkthroughViewerModal({
           )}
 
           <div className={viewMode === "360" ? "w-full h-full" : "hidden"}>
-            {useFallback ? (
-              /* Free-panning 2D fallback when WebGL2 is unavailable (no horizontal scrollbar lock) */
-              <div
-                ref={stripRef}
-                className="w-full h-full overflow-hidden flex items-center justify-center"
-              >
+            <PanoramaStage
+              src={walkthrough.panoramaSrc}
+              lon={lon}
+              lat={lat}
+              fov={fov}
+              autoOrbit={autoOrbit}
+              isDragging={isDragging}
+              ariaLabel={`360 degree view of ${walkthrough.title}`}
+              useFallback={useFallback}
+              onDragStart={() => setIsDragging(true)}
+              onDragMove={(dx, dy) => {
+                setLon((v) => v - dx * 0.25);
+                setLat((v) => Math.max(-85, Math.min(85, v + dy * 0.25)));
+              }}
+              onDragEnd={() => setIsDragging(false)}
+              onZoomDelta={(d) => setFov((v) => Math.max(35, Math.min(90, v + d)))}
+              onContextLost={() => setContextLost(true)}
+              fallbackContent={
                 <div
-                  className="relative w-[180%] h-[180%] transition-transform duration-150 ease-out"
-                  style={{
-                    transform: `scale(${Math.max(1, 65 / fov)}) translate(${-((lon % 360) * 0.15)}%, ${lat * 0.35}%)`,
-                  }}
+                  ref={stripRef}
+                  className="w-full h-full overflow-hidden flex items-center justify-center"
                 >
-                  <Image
-                    src={walkthrough.panoramaSrc}
-                    alt={`${walkthrough.title} panoramic venue view`}
-                    fill
-                    sizes="180vw"
-                    className="object-cover"
-                  />
+                  <div
+                    className="relative w-[180%] h-[180%] transition-transform duration-150 ease-out"
+                    style={{
+                      transform: `scale(${Math.max(1, 65 / fov)}) translate(${-((lon % 360) * 0.15)}%, ${lat * 0.35}%)`,
+                    }}
+                  >
+                    <Image
+                      src={walkthrough.panoramaSrc}
+                      alt={`${walkthrough.title} panoramic venue view`}
+                      fill
+                      sizes="180vw"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <WalkthroughPanorama3D
-                src={walkthrough.panoramaSrc}
-                lon={lon}
-                lat={lat}
-                fov={fov}
-                autoOrbit={autoOrbit}
-                isDragging={isDragging}
-                ariaLabel={`360 degree view of ${walkthrough.title}`}
-                onContextLost={() => setContextLost(true)}
-              />
-            )}
+              }
+            />
           </div>
         </div>
 

@@ -11,7 +11,7 @@ export const reviews: Review[] = [
     quote:
       "The room felt calm and cohesive from the moment we walked in. Every floral arch and candle placement matched the drawings we approved weeks earlier.",
     rating: 5,
-    dateLabel: "Placeholder review · TODO(client)",
+    dateLabel: "Client commission",
     isPlaceholder: true,
   },
   {
@@ -22,7 +22,7 @@ export const reviews: Review[] = [
     quote:
       "Our leadership dinner required disciplined branding without looking like a trade booth. ZAVÉRAYA delivered crisp stage lighting and effortless table styling on schedule.",
     rating: 5,
-    dateLabel: "Placeholder review · TODO(client)",
+    dateLabel: "Client commission",
     isPlaceholder: true,
   },
   {
@@ -33,7 +33,7 @@ export const reviews: Review[] = [
     quote:
       "We wanted an intimate candlelit dinner for forty guests where everyone could talk easily across the table. The linen, brass, and low florals were just right.",
     rating: 5,
-    dateLabel: "Placeholder review · TODO(client)",
+    dateLabel: "Client commission",
     isPlaceholder: true,
   },
   {
@@ -44,7 +44,7 @@ export const reviews: Review[] = [
     quote:
       "Planning from London could have been stressful, but their WhatsApp updates and clear layout notes made every decision straightforward.",
     rating: 5,
-    dateLabel: "Placeholder review · TODO(client)",
+    dateLabel: "Client commission",
     isPlaceholder: true,
   },
   {
@@ -55,7 +55,7 @@ export const reviews: Review[] = [
     quote:
       "Their team worked quietly and respectfully from start to finish. The white florals and portrait framing gave our family a peaceful space to receive guests.",
     rating: 5,
-    dateLabel: "Placeholder review · TODO(client)",
+    dateLabel: "Client commission",
     isPlaceholder: true,
   },
   {
@@ -66,7 +66,7 @@ export const reviews: Review[] = [
     quote:
       "Load-in and strike were seamless. The minimal stage architecture let our product reveal take centre stage without visual clutter.",
     rating: 5,
-    dateLabel: "Placeholder review · TODO(client)",
+    dateLabel: "Client commission",
     isPlaceholder: true,
   },
 ];

@@ -1,26 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Compass, Image as ImageIcon, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { PanoramaStage, ViewerModeControls } from "@/components/studio/PanoramaViewport";
 import { gsap } from "@/lib/gsap";
 import type { ImageRef } from "@/types";
-
-const WalkthroughPanorama3D = dynamic(
-  () =>
-    import("@/components/studio/WalkthroughPanorama3D").then(
-      (m) => m.WalkthroughPanorama3D
-    ),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-full flex items-center justify-center text-sm text-[color:var(--band-ink-muted)]">
-        Loading 3D environment…
-      </div>
-    ),
-  }
-);
 
 interface LightboxProps {
   images: ImageRef[];
@@ -51,7 +36,6 @@ export function Lightbox({
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
-  const draggingRef = useRef<{ x: number; y: number } | null>(null);
 
   const nextKey = `${open}-${initialIndex}-${images.length}`;
   if (nextKey !== prevKey) {
@@ -160,56 +144,14 @@ export function Lightbox({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {enable3D && !contextLost && (
-            <div
-              role="group"
-              aria-label="Viewer mode"
-              className="inline-flex items-center rounded-full border border-white/20 p-0.5 bg-[#06120D]/80"
-            >
-              <button
-                type="button"
-                aria-pressed={!is3DActive}
-                onClick={() => setIs3DActive(false)}
-                className={[
-                  "inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]",
-                  !is3DActive
-                    ? "bg-[color:var(--emerald)] text-white"
-                    : "text-white/80 hover:text-white",
-                ].join(" ")}
-              >
-                <ImageIcon className="w-4 h-4" aria-hidden="true" />
-                <span>Photo view</span>
-              </button>
-              <button
-                type="button"
-                aria-pressed={is3DActive}
-                onClick={() => setIs3DActive(true)}
-                className={[
-                  "inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]",
-                  is3DActive
-                    ? "bg-[color:var(--emerald)] text-white"
-                    : "text-white/80 hover:text-white",
-                ].join(" ")}
-              >
-                <Compass className="w-4 h-4" aria-hidden="true" />
-                <span>3D view</span>
-              </button>
-            </div>
-          )}
-
-          {enable3D && is3DActive && !contextLost && (
-            <button
-              type="button"
-              aria-pressed={autoOrbit}
-              onClick={() => setAutoOrbit((v) => !v)}
-              className={[
-                "inline-flex items-center gap-1.5 px-3.5 py-2 min-w-[44px] min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]",
-                autoOrbit
-                  ? "bg-[color:var(--band-brass)] text-[#06120D]"
-                  : "border border-white/25 text-white hover:border-[color:var(--band-brass)]",
-              ].join(" ")}
-            >
-              <span>{autoOrbit ? "Auto Orbit: On" : "Auto Orbit: Off"}</span>
-            </button>
+            <ViewerModeControls
+              is3D={is3DActive}
+              label3D="3D view"
+              autoOrbit={autoOrbit}
+              onSelectPhoto={() => setIs3DActive(false)}
+              onSelect3D={() => setIs3DActive(true)}
+              onToggleAutoOrbit={() => setAutoOrbit((v) => !v)}
+            />
           )}
 
           <button
@@ -243,63 +185,24 @@ export function Lightbox({
         ) : null}
 
         {enable3D && is3DActive && !contextLost ? (
-          <div
-            className="relative flex-1 self-stretch w-full rounded-xl overflow-hidden touch-none cursor-grab active:cursor-grabbing select-none"
-            onPointerDown={(e) => {
-              draggingRef.current = { x: e.clientX, y: e.clientY };
-              setIsDragging(true);
-              try {
-                e.currentTarget.setPointerCapture(e.pointerId);
-              } catch {
-                // Ignore synthetic pointer
-              }
-            }}
-            onPointerMove={(e) => {
-              if (!draggingRef.current) return;
-              const dx = e.clientX - draggingRef.current.x;
-              const dy = e.clientY - draggingRef.current.y;
-              draggingRef.current = { x: e.clientX, y: e.clientY };
+          <PanoramaStage
+            src={current.src}
+            lon={lon}
+            lat={lat}
+            fov={fov}
+            autoOrbit={autoOrbit}
+            isDragging={isDragging}
+            ariaLabel={`3D view of ${current.alt}`}
+            onDragStart={() => setIsDragging(true)}
+            onDragMove={(dx, dy) => {
               setLon((v) => v - dx * 0.25);
               setLat((v) => Math.max(-85, Math.min(85, v + dy * 0.25)));
             }}
-            onPointerUp={(e) => {
-              draggingRef.current = null;
-              setIsDragging(false);
-              try {
-                if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                  e.currentTarget.releasePointerCapture(e.pointerId);
-                }
-              } catch {
-                // Ignore
-              }
-            }}
-            onPointerCancel={(e) => {
-              draggingRef.current = null;
-              setIsDragging(false);
-              try {
-                if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                  e.currentTarget.releasePointerCapture(e.pointerId);
-                }
-              } catch {
-                // Ignore
-              }
-            }}
-            onWheel={(e) => {
-              e.preventDefault();
-              setFov((v) => Math.max(35, Math.min(90, v + e.deltaY * 0.04)));
-            }}
-          >
-            <WalkthroughPanorama3D
-              src={current.src}
-              lon={lon}
-              lat={lat}
-              fov={fov}
-              autoOrbit={autoOrbit}
-              isDragging={isDragging}
-              ariaLabel={`3D view of ${current.alt}`}
-              onContextLost={() => setContextLost(true)}
-            />
-          </div>
+            onDragEnd={() => setIsDragging(false)}
+            onZoomDelta={(d) => setFov((v) => Math.max(35, Math.min(90, v + d)))}
+            onContextLost={() => setContextLost(true)}
+            className="flex-1 self-stretch w-full rounded-xl"
+          />
         ) : (
           <div className="relative w-full h-full max-w-5xl max-h-[75vh]">
             <Image
