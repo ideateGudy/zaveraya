@@ -70,11 +70,11 @@ export function OccasionsSection() {
                 className={[
                   "group relative overflow-hidden rounded-xl border border-[color:var(--border)]",
                   "bg-[color:var(--band)] text-[color:var(--band-ink)]",
-                  "flex flex-col justify-end p-6 sm:p-7 min-h-[260px]",
+                  "flex flex-col justify-end p-5 sm:p-6 min-h-[280px]",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--emerald)]",
                   isLead
-                    ? "sm:col-span-2 lg:col-span-6 lg:row-span-2 lg:min-h-[540px]"
-                    : "lg:col-span-3 lg:min-h-[260px]",
+                    ? "sm:col-span-2 lg:col-span-6 lg:row-span-2 lg:min-h-[620px]"
+                    : "lg:col-span-3 lg:min-h-[300px]",
                 ].join(" ")}
               >
                 {cover ? (
@@ -114,13 +114,13 @@ export function OccasionsSection() {
                   </div>
                   <h3
                     className={[
-                      "font-[family-name:var(--font-display)] font-medium leading-tight text-[color:var(--band-ink)]",
-                      isLead ? "text-3xl sm:text-4xl" : "text-2xl",
+                      "font-[family-name:var(--font-display)] font-medium leading-[1.15] text-[color:var(--band-ink)] break-words",
+                      isLead ? "text-3xl sm:text-4xl" : "text-xl xl:text-[1.375rem]",
                     ].join(" ")}
                   >
                     {meta.label}
                   </h3>
-                  <p className="text-sm text-[color:var(--band-ink-muted)] leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-sm text-[color:var(--band-ink-muted)] leading-snug">
                     {meta.description}
                   </p>
                 </div>
