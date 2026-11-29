@@ -59,8 +59,10 @@ export function WalkthroughViewerModal({
 }: WalkthroughViewerModalProps) {
   const [lon, setLon] = useState(0);
   const [lat, setLat] = useState(0);
-  const [fov, setFov] = useState(65);
+  const [fov, setFov] = useState(75);
   const [viewMode, setViewMode] = useState<"360" | "photo">("360");
+  const [autoOrbit, setAutoOrbit] = useState(true);
+  const [isDragging, setIsDragging] = useState(false);
   const [contextLost, setContextLost] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -85,8 +87,10 @@ export function WalkthroughViewerModal({
     if (currentId !== null) {
       setLon(0);
       setLat(0);
-      setFov(65);
+      setFov(75);
       setViewMode("360");
+      setAutoOrbit(true);
+      setIsDragging(false);
       setIsFullscreen(false);
     }
   }
@@ -154,7 +158,7 @@ export function WalkthroughViewerModal({
   const resetView = () => {
     setLon(0);
     setLat(0);
-    setFov(65);
+    setFov(75);
     if (stripRef.current) {
       stripRef.current.scrollTo({ left: 0, behavior: "smooth" });
     }
@@ -284,6 +288,22 @@ export function WalkthroughViewerModal({
               </button>
             </div>
 
+            {viewMode === "360" && (
+              <button
+                type="button"
+                aria-pressed={autoOrbit}
+                onClick={() => setAutoOrbit((v) => !v)}
+                className={[
+                  "inline-flex items-center gap-1.5 px-3.5 py-2 min-w-[44px] min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]",
+                  autoOrbit
+                    ? "bg-[color:var(--band-brass)] text-[#06120D]"
+                    : "border border-white/25 text-white hover:border-[color:var(--band-brass)]",
+                ].join(" ")}
+              >
+                <span>{autoOrbit ? "Auto Orbit: On" : "Auto Orbit: Off"}</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={toggleFullscreen}
@@ -319,6 +339,7 @@ export function WalkthroughViewerModal({
           className="relative flex-1 min-h-0 overflow-hidden touch-none cursor-grab active:cursor-grabbing select-none"
           onPointerDown={(e) => {
             draggingRef.current = { x: e.clientX, y: e.clientY };
+            setIsDragging(true);
             try {
               e.currentTarget.setPointerCapture(e.pointerId);
             } catch {
@@ -335,6 +356,7 @@ export function WalkthroughViewerModal({
           }}
           onPointerUp={(e) => {
             draggingRef.current = null;
+            setIsDragging(false);
             try {
               if (e.currentTarget.hasPointerCapture(e.pointerId)) {
                 e.currentTarget.releasePointerCapture(e.pointerId);
@@ -345,6 +367,7 @@ export function WalkthroughViewerModal({
           }}
           onPointerCancel={(e) => {
             draggingRef.current = null;
+            setIsDragging(false);
             try {
               if (e.currentTarget.hasPointerCapture(e.pointerId)) {
                 e.currentTarget.releasePointerCapture(e.pointerId);
@@ -402,6 +425,8 @@ export function WalkthroughViewerModal({
                 lon={lon}
                 lat={lat}
                 fov={fov}
+                autoOrbit={autoOrbit}
+                isDragging={isDragging}
                 ariaLabel={`360 degree view of ${walkthrough.title}`}
                 onContextLost={() => setContextLost(true)}
               />
