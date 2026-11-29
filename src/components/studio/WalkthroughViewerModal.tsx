@@ -4,8 +4,12 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
+  Maximize2,
+  Minimize2,
   RotateCcw,
   X,
   ZoomIn,
@@ -36,6 +40,7 @@ export function WalkthroughViewerModal({
   const [lat, setLat] = useState(0);
   const [fov, setFov] = useState(75);
   const [contextLost, setContextLost] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -59,8 +64,36 @@ export function WalkthroughViewerModal({
       setLon(0);
       setLat(0);
       setFov(75);
+      setIsFullscreen(false);
     }
   }
+
+  // Sync browser fullscreen state
+  useEffect(() => {
+    const onFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    try {
+      if (!document.fullscreenElement) {
+        if (panel.requestFullscreen) {
+          await panel.requestFullscreen();
+        } else {
+          setIsFullscreen((v) => !v);
+        }
+      } else if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      setIsFullscreen((v) => !v);
+    }
+  };
 
   useEffect(() => {
     if (!walkthrough) return;
@@ -89,7 +122,7 @@ export function WalkthroughViewerModal({
 
   const pan = (dLon: number, dLat: number) => {
     setLon((v) => v + dLon);
-    setLat((v) => Math.max(-60, Math.min(60, v + dLat)));
+    setLat((v) => Math.max(-85, Math.min(85, v + dLat)));
     if (stripRef.current) {
       stripRef.current.scrollBy({ left: dLon * 4, behavior: "smooth" });
     }
@@ -163,11 +196,19 @@ export function WalkthroughViewerModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[75] flex items-center justify-center bg-[#06120D]/85 backdrop-blur-sm p-3 sm:p-6"
+      className={[
+        "fixed inset-0 z-[75] flex items-center justify-center bg-[#06120D]/85 backdrop-blur-sm",
+        isFullscreen ? "p-0" : "p-3 sm:p-6",
+      ].join(" ")}
     >
       <div
         ref={panelRef}
-        className="flex flex-col w-full max-w-5xl h-[85vh] rounded-2xl border border-[color:var(--border)] bg-[color:var(--band)] text-[color:var(--band-ink)] shadow-2xl overflow-hidden"
+        className={[
+          "flex flex-col w-full bg-[color:var(--band)] text-[color:var(--band-ink)] shadow-2xl overflow-hidden",
+          isFullscreen
+            ? "h-screen max-w-none rounded-none border-0"
+            : "max-w-5xl h-[85vh] rounded-2xl border border-[color:var(--border)]",
+        ].join(" ")}
       >
         {/* Header (shrink-0) */}
         <div className="shrink-0 flex items-center justify-between gap-4 px-5 py-4 border-b border-[color:var(--band-border)]">
@@ -183,16 +224,35 @@ export function WalkthroughViewerModal({
             </h2>
           </div>
 
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close walkthrough"
-            className="inline-flex items-center gap-1.5 px-4 py-2 min-w-[44px] min-h-[44px] rounded-full border border-white/25 text-sm font-medium text-white hover:border-[color:var(--band-brass)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]"
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-            <span>Close</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-pressed={isFullscreen}
+              aria-label={isFullscreen ? "Exit fullscreen" : "Open in fullscreen"}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-w-[44px] min-h-[44px] rounded-full border border-white/25 text-sm font-medium text-white hover:border-[color:var(--band-brass)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]"
+            >
+              {isFullscreen ? (
+                <Minimize2 className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Maximize2 className="w-4 h-4" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">
+                {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+              </span>
+            </button>
+
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Close walkthrough"
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-w-[44px] min-h-[44px] rounded-full border border-white/25 text-sm font-medium text-white hover:border-[color:var(--band-brass)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+              <span>Close</span>
+            </button>
+          </div>
         </div>
 
         {/* Viewport stage */}
@@ -207,7 +267,7 @@ export function WalkthroughViewerModal({
             const dy = e.clientY - draggingRef.current.y;
             draggingRef.current = { x: e.clientX, y: e.clientY };
             setLon((v) => v - dx * 0.25);
-            setLat((v) => Math.max(-60, Math.min(60, v + dy * 0.2)));
+            setLat((v) => Math.max(-85, Math.min(85, v + dy * 0.25)));
             if (stripRef.current) {
               stripRef.current.scrollLeft -= dx;
             }
@@ -227,7 +287,9 @@ export function WalkthroughViewerModal({
             >
               <div
                 className="relative h-full min-w-[200%] transition-transform duration-200"
-                style={{ transform: `scale(${75 / fov})` }}
+                style={{
+                  transform: `scale(${Math.max(1.15, 75 / fov)}) translateY(${lat * 0.25}%)`,
+                }}
               >
                 <Image
                   src={walkthrough.panoramaSrc}
@@ -266,6 +328,22 @@ export function WalkthroughViewerModal({
               className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full border border-white/20 text-white hover:border-[color:var(--band-brass)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => pan(0, 15)}
+              aria-label="Look up"
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full border border-white/20 text-white hover:border-[color:var(--band-brass)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]"
+            >
+              <ChevronUp className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => pan(0, -15)}
+              aria-label="Look down"
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full border border-white/20 text-white hover:border-[color:var(--band-brass)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]"
+            >
+              <ChevronDown className="w-4 h-4" aria-hidden="true" />
             </button>
             <button
               type="button"
