@@ -42,6 +42,6 @@ next-env.d.ts
 
 # project-specific
 /reference/*.mp4
-/.agent/.skills-source/
+/.agent/
 
 .qa-screenshots/
