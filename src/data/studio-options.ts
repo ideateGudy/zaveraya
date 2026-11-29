@@ -144,7 +144,7 @@ export const venueWalkthroughs: VenueWalkthrough[] = [
     venueType: "Up to 800 guests",
     description:
       "Full emerald and ivory ballroom build with suspended floral canopy and brass candelabras.",
-    panoramaSrc: "/images/studio/360/grand-ballroom.webp",
+    panoramaSrc: "/images/studio/360/grand-ballroom-360.webp",
     previewSrc: "/images/studio/360/grand-ballroom.webp",
   },
   {
@@ -153,7 +153,7 @@ export const venueWalkthroughs: VenueWalkthrough[] = [
     venueType: "100–300 guests",
     description:
       "Open-air ceremony and reception pavilion with sheer linen draping and white garden florals.",
-    panoramaSrc: "/images/studio/360/garden-pavilion.webp",
+    panoramaSrc: "/images/studio/360/garden-pavilion-360.webp",
     previewSrc: "/images/studio/360/garden-pavilion.webp",
   },
   {
@@ -162,7 +162,7 @@ export const venueWalkthroughs: VenueWalkthrough[] = [
     venueType: "20–60 guests",
     description:
       "Private candlelit salon with a single long banquet table and tailored brass tableware.",
-    panoramaSrc: "/images/studio/360/intimate-dining-room.webp",
+    panoramaSrc: "/images/studio/360/intimate-dining-room-360.webp",
     previewSrc: "/images/studio/360/intimate-dining-room.webp",
   },
 ];
