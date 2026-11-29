@@ -68,6 +68,9 @@ export function PastEventsSection() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
+                <span className="absolute top-3 right-3 rounded-full bg-[#06120D]/75 border border-white/20 px-2.5 py-1 text-[11px] font-medium tracking-wide text-white backdrop-blur-sm">
+                  3D view
+                </span>
               </div>
               <div className="p-5">
                 <h3 className="font-[family-name:var(--font-display)] text-2xl font-medium text-[color:var(--ink)] mb-1">
@@ -91,6 +94,7 @@ export function PastEventsSection() {
         images={allImages}
         initialIndex={lightboxIndex ?? 0}
         title="Selected commissions"
+        enable3D
         onClose={() => setLightboxIndex(null)}
       />
     </section>
