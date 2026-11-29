@@ -42,8 +42,8 @@ function getWalkthroughFallback(contextLost: boolean): boolean {
   if (contextLost) return true;
   if (cachedBaseFallback === null) {
     const sig = detectCapabilitySignals(false);
-    // Use 3D 360° sphere whenever WebGL2 is available, unless reduced-motion or saveData
-    cachedBaseFallback = sig.reducedMotion || sig.saveData || !sig.webgl2;
+    // Use interactive 3D 360° sphere whenever WebGL2 is available; user-initiated drag is not auto-motion
+    cachedBaseFallback = !sig.webgl2;
   }
   return cachedBaseFallback;
 }
@@ -316,9 +316,14 @@ export function WalkthroughViewerModal({
 
         {/* Viewport stage */}
         <div
-          className="relative flex-1 min-h-0 overflow-hidden cursor-grab active:cursor-grabbing select-none"
+          className="relative flex-1 min-h-0 overflow-hidden touch-none cursor-grab active:cursor-grabbing select-none"
           onPointerDown={(e) => {
             draggingRef.current = { x: e.clientX, y: e.clientY };
+            try {
+              e.currentTarget.setPointerCapture(e.pointerId);
+            } catch {
+              // Ignore if synthetic pointer event
+            }
           }}
           onPointerMove={(e) => {
             if (!draggingRef.current) return;
@@ -327,15 +332,30 @@ export function WalkthroughViewerModal({
             draggingRef.current = { x: e.clientX, y: e.clientY };
             setLon((v) => v - dx * 0.25);
             setLat((v) => Math.max(-85, Math.min(85, v + dy * 0.25)));
-            if (stripRef.current) {
-              stripRef.current.scrollLeft -= dx;
+          }}
+          onPointerUp={(e) => {
+            draggingRef.current = null;
+            try {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+            } catch {
+              // Ignore
             }
           }}
-          onPointerUp={() => {
+          onPointerCancel={(e) => {
             draggingRef.current = null;
+            try {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+            } catch {
+              // Ignore
+            }
           }}
-          onPointerCancel={() => {
-            draggingRef.current = null;
+          onWheel={(e) => {
+            e.preventDefault();
+            setFov((v) => Math.max(35, Math.min(90, v + e.deltaY * 0.04)));
           }}
         >
           {viewMode === "photo" && (
@@ -356,22 +376,22 @@ export function WalkthroughViewerModal({
 
           <div className={viewMode === "360" ? "w-full h-full" : "hidden"}>
             {useFallback ? (
-              /* Flat panorama strip fallback */
+              /* Free-panning 2D fallback when WebGL2 is unavailable (no horizontal scrollbar lock) */
               <div
                 ref={stripRef}
-                className="w-full h-full overflow-x-auto overflow-y-hidden flex items-center"
+                className="w-full h-full overflow-hidden flex items-center justify-center"
               >
                 <div
-                  className="relative h-full min-w-[200%] transition-transform duration-200"
+                  className="relative w-[180%] h-[180%] transition-transform duration-150 ease-out"
                   style={{
-                    transform: `scale(${Math.max(1.15, 75 / fov)}) translateY(${lat * 0.25}%)`,
+                    transform: `scale(${Math.max(1, 65 / fov)}) translate(${-((lon % 360) * 0.15)}%, ${lat * 0.35}%)`,
                   }}
                 >
                   <Image
                     src={walkthrough.panoramaSrc}
                     alt={`${walkthrough.title} panoramic venue view`}
                     fill
-                    sizes="200vw"
+                    sizes="180vw"
                     className="object-cover"
                   />
                 </div>
