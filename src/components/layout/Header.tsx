@@ -132,7 +132,7 @@ export function Header() {
               <Logo
                 tone={isTransparent ? "light" : "auto"}
                 variant="lockup"
-                className="hidden min-[400px]:block h-8 md:h-9 w-auto"
+                className="hidden min-[400px]:inline-flex h-8 md:h-9 w-auto"
               />
             </Link>
 
