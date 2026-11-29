@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 interface WalkthroughPanorama3DProps {
@@ -15,107 +14,6 @@ interface WalkthroughPanorama3DProps {
   onContextLost: () => void;
 }
 
-function PanoramaSphere({
-  src,
-  lon,
-  lat,
-  fov,
-  autoOrbit,
-  isDragging,
-}: {
-  src: string;
-  lon: number;
-  lat: number;
-  fov: number;
-  autoOrbit: boolean;
-  isDragging: boolean;
-}) {
-  const get = useThree((s) => s.get);
-  const [texture, setTexture] = useState<THREE.Texture | null>(null);
-
-  const currentLonRef = useRef(lon);
-  const currentLatRef = useRef(lat);
-  const currentFovRef = useRef(fov);
-  const orbitOffsetRef = useRef(0);
-  const prevTargetLonRef = useRef(lon);
-
-  useEffect(() => {
-    let active = true;
-    const loader = new THREE.TextureLoader();
-    let loadedTex: THREE.Texture | null = null;
-
-    loader.load(
-      src,
-      (tex) => {
-        if (!active) {
-          tex.dispose();
-          return;
-        }
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = THREE.ClampToEdgeWrapping;
-        tex.needsUpdate = true;
-        loadedTex = tex;
-        setTexture(tex);
-      },
-      undefined,
-      () => {
-        // Ignore load errors cleanly; background remains dark
-      }
-    );
-
-    return () => {
-      active = false;
-      loadedTex?.dispose();
-    };
-  }, [src]);
-
-  useFrame((_, delta) => {
-    // If user reset view (lon jumped back to 0 while lat=0), clear orbit offset
-    if (lon === 0 && prevTargetLonRef.current !== 0) {
-      orbitOffsetRef.current = 0;
-    }
-    prevTargetLonRef.current = lon;
-
-    if (autoOrbit && !isDragging) {
-      orbitOffsetRef.current += delta * 6;
-    }
-
-    const targetLon = lon + orbitOffsetRef.current;
-    const targetLat = Math.max(-85, Math.min(85, lat));
-    const damp = 1 - Math.exp(-10 * Math.min(delta, 0.1));
-
-    currentLonRef.current += (targetLon - currentLonRef.current) * damp;
-    currentLatRef.current += (targetLat - currentLatRef.current) * damp;
-    currentFovRef.current += (fov - currentFovRef.current) * damp;
-
-    const cam = get().camera as THREE.PerspectiveCamera;
-    if (Math.abs(cam.fov - currentFovRef.current) > 0.01) {
-      cam.fov = currentFovRef.current;
-      cam.updateProjectionMatrix();
-    }
-
-    const phi = THREE.MathUtils.degToRad(90 - currentLatRef.current);
-    const theta = THREE.MathUtils.degToRad(currentLonRef.current);
-    const x = 10 * Math.sin(phi) * Math.cos(theta);
-    const y = 10 * Math.cos(phi);
-    const z = 10 * Math.sin(phi) * Math.sin(theta);
-
-    cam.lookAt(x, y, z);
-  });
-
-  return (
-    <mesh scale={[-1, 1, 1]}>
-      <sphereGeometry args={[12, 64, 40]} />
-      <meshBasicMaterial
-        map={texture}
-        color={texture ? "#ffffff" : "#0D1F18"}
-        side={THREE.BackSide}
-      />
-    </mesh>
-  );
-}
-
 export function WalkthroughPanorama3D({
   src,
   lon,
@@ -126,31 +24,185 @@ export function WalkthroughPanorama3D({
   ariaLabel,
   onContextLost,
 }: WalkthroughPanorama3DProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const lonRef = useRef(lon);
+  const latRef = useRef(lat);
+  const fovRef = useRef(fov);
+  const autoOrbitRef = useRef(autoOrbit);
+  const isDraggingRef = useRef(isDragging);
+  const orbitOffsetRef = useRef(0);
+  const prevLonPropRef = useRef(lon);
+
+  useEffect(() => {
+    if (lon === 0 && prevLonPropRef.current !== 0) {
+      orbitOffsetRef.current = 0;
+    }
+    prevLonPropRef.current = lon;
+    lonRef.current = lon;
+  }, [lon]);
+
+  useEffect(() => {
+    latRef.current = lat;
+  }, [lat]);
+
+  useEffect(() => {
+    fovRef.current = fov;
+  }, [fov]);
+
+  useEffect(() => {
+    autoOrbitRef.current = autoOrbit;
+  }, [autoOrbit]);
+
+  useEffect(() => {
+    isDraggingRef.current = isDragging;
+  }, [isDragging]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || window.innerHeight;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#06120D");
+
+    const camera = new THREE.PerspectiveCamera(
+      fovRef.current,
+      width / Math.max(1, height),
+      1,
+      1100
+    );
+
+    const geometry = new THREE.SphereGeometry(500, 64, 40);
+    geometry.scale(-1, 1, 1);
+
+    const material = new THREE.MeshBasicMaterial({ color: "#0D1F18" });
+    const mesh = new THREE.Mesh(geometry, material);
+    scene.add(mesh);
+
+    const textureLoader = new THREE.TextureLoader();
+    let loadedTexture: THREE.Texture | null = null;
+    let disposed = false;
+
+    textureLoader.load(
+      src,
+      (tex) => {
+        if (disposed) {
+          tex.dispose();
+          return;
+        }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.needsUpdate = true;
+        loadedTexture = tex;
+        material.color.set("#ffffff");
+        material.map = tex;
+        material.needsUpdate = true;
+      },
+      undefined,
+      () => {
+        // Keep dark background on load failure
+      }
+    );
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setSize(width, height);
+
+    const domElement = renderer.domElement;
+    domElement.style.width = "100%";
+    domElement.style.height = "100%";
+    domElement.style.display = "block";
+    while (container.firstChild) {
+      container.removeChild(container.firstChild);
+    }
+    container.appendChild(domElement);
+
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      onContextLost();
+    };
+    domElement.addEventListener("webglcontextlost", handleContextLost, false);
+
+    let currentLon = lonRef.current;
+    let currentLat = latRef.current;
+    let currentFov = fovRef.current;
+    let lastTime = performance.now();
+    let rafId = 0;
+
+    const animate = (now: number) => {
+      rafId = requestAnimationFrame(animate);
+      const delta = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      if (autoOrbitRef.current && !isDraggingRef.current) {
+        orbitOffsetRef.current += delta * 6;
+      }
+
+      const targetLon = lonRef.current + orbitOffsetRef.current;
+      const targetLat = Math.max(-85, Math.min(85, latRef.current));
+      const damp = 1 - Math.exp(-10 * delta);
+
+      currentLon += (targetLon - currentLon) * damp;
+      currentLat += (targetLat - currentLat) * damp;
+      currentFov += (fovRef.current - currentFov) * damp;
+
+      if (Math.abs(camera.fov - currentFov) > 0.01) {
+        camera.fov = currentFov;
+        camera.updateProjectionMatrix();
+      }
+
+      const phi = THREE.MathUtils.degToRad(90 - currentLat);
+      const theta = THREE.MathUtils.degToRad(currentLon);
+      const targetX = 500 * Math.sin(phi) * Math.cos(theta);
+      const targetY = 500 * Math.cos(phi);
+      const targetZ = 500 * Math.sin(phi) * Math.sin(theta);
+
+      camera.lookAt(targetX, targetY, targetZ);
+      renderer.render(scene, camera);
+    };
+
+    rafId = requestAnimationFrame(animate);
+
+    const handleResize = () => {
+      if (!container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(container);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", handleResize);
+      domElement.removeEventListener("webglcontextlost", handleContextLost);
+      geometry.dispose();
+      material.dispose();
+      loadedTexture?.dispose();
+      renderer.dispose();
+      if (container.contains(domElement)) {
+        container.removeChild(domElement);
+      }
+    };
+  }, [src, onContextLost]);
+
   return (
-    <div role="img" aria-label={ariaLabel} className="w-full h-full">
-      <Canvas
-        dpr={[1, 1.5]}
-        frameloop="always"
-        shadows={false}
-        camera={{ position: [0, 0, 0.01], fov, near: 0.1, far: 30 }}
-        onCreated={({ gl }) => {
-          const handleLost = (e: Event) => {
-            e.preventDefault();
-            onContextLost();
-          };
-          gl.domElement.addEventListener("webglcontextlost", handleLost, false);
-        }}
-      >
-        <color attach="background" args={["#06120D"]} />
-        <PanoramaSphere
-          src={src}
-          lon={lon}
-          lat={lat}
-          fov={fov}
-          autoOrbit={autoOrbit}
-          isDragging={isDragging}
-        />
-      </Canvas>
-    </div>
+    <div
+      ref={containerRef}
+      role="img"
+      aria-label={ariaLabel}
+      className="w-full h-full"
+    />
   );
 }
