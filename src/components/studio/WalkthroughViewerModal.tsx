@@ -73,7 +73,7 @@ export function WalkthroughViewerModal({
       setViewMode("360");
       setAutoOrbit(true);
       setIsDragging(false);
-      setIsFullscreen(false);
+      setIsFullscreen(typeof window !== "undefined" && window.innerWidth < 768);
     }
   }
 
@@ -213,21 +213,28 @@ export function WalkthroughViewerModal({
       <div
         ref={panelRef}
         className={[
-          "flex flex-col w-full bg-[color:var(--band)] text-[color:var(--band-ink)] shadow-2xl overflow-hidden",
+          "relative flex flex-col w-full bg-[color:var(--band)] text-[color:var(--band-ink)] shadow-2xl overflow-hidden",
           isFullscreen
-            ? "h-screen max-w-none rounded-none border-0"
+            ? "h-[100dvh] max-w-none rounded-none border-0"
             : "max-w-5xl h-[85vh] rounded-2xl border border-[color:var(--border)]",
         ].join(" ")}
       >
-        {/* Header (shrink-0) */}
-        <div className="shrink-0 flex items-center justify-between gap-4 px-5 py-4 border-b border-[color:var(--band-border)]">
-          <div>
-            <p className="text-xs uppercase tracking-[0.16em] text-[color:var(--band-brass)] font-medium">
+        {/* Header (overlay HUD on mobile fullscreen for maximum 3D space; bar on desktop) */}
+        <div
+          className={[
+            "shrink-0 flex flex-wrap items-center justify-between gap-2 sm:gap-4 px-3 py-2.5 sm:px-5 sm:py-4",
+            isFullscreen
+              ? "max-md:absolute max-md:top-0 max-md:inset-x-0 max-md:z-20 max-md:bg-gradient-to-b max-md:from-[#06120D]/85 max-md:via-[#06120D]/55 max-md:to-transparent md:border-b md:border-[color:var(--band-border)]"
+              : "border-b border-[color:var(--band-border)]",
+          ].join(" ")}
+        >
+          <div className="min-w-0">
+            <p className="hidden sm:block text-xs uppercase tracking-[0.16em] text-[color:var(--band-brass)] font-medium">
               360° Walkthrough · {walkthrough.venueType}
             </p>
             <h2
               id="walkthrough-modal-title"
-              className="font-[family-name:var(--font-display)] text-2xl font-medium"
+              className="font-[family-name:var(--font-display)] text-lg sm:text-2xl font-medium truncate"
             >
               {walkthrough.title}
             </h2>
@@ -334,9 +341,16 @@ export function WalkthroughViewerModal({
           </div>
         </div>
 
-        {/* Controls bar (shrink-0) */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-[color:var(--band-border)] bg-[color:var(--band-elevated)]">
-          <p className="text-xs text-[color:var(--band-ink-muted)]">
+        {/* Controls bar (overlay HUD on mobile fullscreen for maximum 3D space; bar on desktop) */}
+        <div
+          className={[
+            "shrink-0 flex flex-wrap items-center justify-center sm:justify-between gap-2 sm:gap-3 px-3 py-2.5 sm:px-5 sm:py-3.5",
+            isFullscreen
+              ? "max-md:absolute max-md:bottom-0 max-md:inset-x-0 max-md:z-20 max-md:bg-gradient-to-t max-md:from-[#06120D]/85 max-md:via-[#06120D]/55 max-md:to-transparent md:border-t md:border-[color:var(--band-border)] md:bg-[color:var(--band-elevated)]"
+              : "border-t border-[color:var(--band-border)] bg-[color:var(--band-elevated)]",
+          ].join(" ")}
+        >
+          <p className="hidden sm:block text-xs text-[color:var(--band-ink-muted)]">
             {useFallback
               ? "Showing lightweight panorama strip · Drag or use arrow keys"
               : "360° view · Drag or use arrow keys to look top, bottom, left, and right"}
