@@ -21,8 +21,10 @@ const subscribeConsent: Parameters<typeof useSyncExternalStore>[0] = (cb) => {
 function getConsentClient() {
   return getConsent();
 }
-function getConsentServer() {
-  return null; // SSR default: null = not yet decided
+function getConsentServer(): string | null {
+  // Return a non-null sentinel on SSR so the banner is never baked into static HTML
+  // and never flashes on refresh for visitors who already accepted/declined.
+  return "ssr-pending";
 }
 
 function notifyFloating(visible: boolean) {
