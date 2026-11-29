@@ -31,8 +31,13 @@ export function WalkthroughPanorama3D({
   const fovRef = useRef(fov);
   const autoOrbitRef = useRef(autoOrbit);
   const isDraggingRef = useRef(isDragging);
+  const onContextLostRef = useRef(onContextLost);
   const orbitOffsetRef = useRef(0);
   const prevLonPropRef = useRef(lon);
+
+  useEffect(() => {
+    onContextLostRef.current = onContextLost;
+  }, [onContextLost]);
 
   useEffect(() => {
     if (lon === 0 && prevLonPropRef.current !== 0) {
@@ -123,7 +128,7 @@ export function WalkthroughPanorama3D({
 
     const handleContextLost = (e: Event) => {
       e.preventDefault();
-      onContextLost();
+      onContextLostRef.current();
     };
     domElement.addEventListener("webglcontextlost", handleContextLost, false);
 
@@ -195,7 +200,7 @@ export function WalkthroughPanorama3D({
         container.removeChild(domElement);
       }
     };
-  }, [src, onContextLost]);
+  }, [src]);
 
   return (
     <div
