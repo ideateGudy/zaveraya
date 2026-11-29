@@ -556,5 +556,5 @@ The agent writes a unique `summary` (one sentence), `description` (two short par
 - A "Before launch" checklist: replace placeholders, counsel review of Privacy and Terms, connect the domain, set up Search Console, check WhatsApp number, confirm photo consents.
 
 **Done when:**
-- [ ] README complete, including the `TODO(client)` checklist and the re-encode instructions.
-- [ ] A new developer could add a catalogue item and re-encode a video by following it alone.
+- [x] README complete, including the `TODO(client)` checklist and the re-encode instructions.
+- [x] A new developer could add a catalogue item and re-encode a video by following it alone.
