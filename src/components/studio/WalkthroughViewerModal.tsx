@@ -15,7 +15,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import { shouldUseStaticFallback } from "@/lib/capability";
+import { detectCapabilitySignals } from "@/lib/capability";
 import { gsap } from "@/lib/gsap";
 import type { VenueWalkthrough } from "@/data/studio-options";
 
@@ -24,7 +24,14 @@ const WalkthroughPanorama3D = dynamic(
     import("@/components/studio/WalkthroughPanorama3D").then(
       (m) => m.WalkthroughPanorama3D
     ),
-  { ssr: false }
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-full flex items-center justify-center text-sm text-[color:var(--band-ink-muted)]">
+        Loading 360° room…
+      </div>
+    ),
+  }
 );
 
 interface WalkthroughViewerModalProps {
@@ -51,7 +58,11 @@ export function WalkthroughViewerModal({
 
   const useFallback = useSyncExternalStore(
     () => () => {},
-    () => shouldUseStaticFallback({ contextLost }),
+    () => {
+      const sig = detectCapabilitySignals(contextLost);
+      // Use 3D 360° sphere whenever WebGL2 is available, unless reduced-motion, saveData, or contextLost
+      return sig.reducedMotion || sig.saveData || sig.contextLost || !sig.webgl2;
+    },
     () => true
   );
 

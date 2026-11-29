@@ -41,6 +41,14 @@ function PanoramaSphere({
           return;
         }
         tex.colorSpace = THREE.SRGBColorSpace;
+        // Smoothly mirror-tile horizontally when source image is narrower than 2:1 equirectangular
+        tex.wrapS = THREE.MirroredRepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        const aspect = tex.image ? tex.image.width / tex.image.height : 2;
+        if (aspect < 1.8) {
+          tex.repeat.set(2, 1);
+        }
+        tex.needsUpdate = true;
         loadedTex = tex;
         setTexture(tex);
         invalidate();
@@ -74,7 +82,7 @@ function PanoramaSphere({
 
   return (
     <mesh scale={[-1, 1, 1]}>
-      <sphereGeometry args={[12, 48, 32]} />
+      <sphereGeometry args={[12, 64, 40]} />
       <meshBasicMaterial
         map={texture}
         color={texture ? "#ffffff" : "#0D1F18"}
