@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   ChevronDown,
   ChevronLeft,
@@ -61,6 +61,7 @@ export function WalkthroughViewerModal({
   const [lat, setLat] = useState(0);
   const [fov, setFov] = useState(65);
   const [viewMode, setViewMode] = useState<"360" | "photo">("360");
+  const [projectionMode, setProjectionMode] = useState<"180" | "360">("180");
   const [contextLost, setContextLost] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -87,6 +88,7 @@ export function WalkthroughViewerModal({
       setLat(0);
       setFov(65);
       setViewMode("360");
+      setProjectionMode("180");
       setIsFullscreen(false);
     }
   }
@@ -143,13 +145,30 @@ export function WalkthroughViewerModal({
     };
   }, [walkthrough]);
 
-  const pan = (dLon: number, dLat: number) => {
-    setLon((v) => v + dLon);
-    setLat((v) => Math.max(-85, Math.min(85, v + dLat)));
-    if (stripRef.current) {
-      stripRef.current.scrollBy({ left: dLon * 4, behavior: "smooth" });
-    }
-  };
+  const clampLon = useCallback(
+    (next: number) =>
+      projectionMode === "180" ? Math.max(-55, Math.min(55, next)) : next,
+    [projectionMode]
+  );
+
+  const clampLat = useCallback(
+    (next: number) =>
+      projectionMode === "180"
+        ? Math.max(-28, Math.min(28, next))
+        : Math.max(-85, Math.min(85, next)),
+    [projectionMode]
+  );
+
+  const pan = useCallback(
+    (dLon: number, dLat: number) => {
+      setLon((v) => clampLon(v + dLon));
+      setLat((v) => clampLat(v + dLat));
+      if (stripRef.current) {
+        stripRef.current.scrollBy({ left: dLon * 4, behavior: "smooth" });
+      }
+    },
+    [clampLon, clampLat]
+  );
 
   const resetView = () => {
     setLon(0);
@@ -206,7 +225,7 @@ export function WalkthroughViewerModal({
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [walkthrough, onClose]);
+  }, [walkthrough, onClose, pan]);
 
   if (!walkthrough) return null;
 
@@ -237,7 +256,8 @@ export function WalkthroughViewerModal({
         <div className="shrink-0 flex items-center justify-between gap-4 px-5 py-4 border-b border-[color:var(--band-border)]">
           <div>
             <p className="text-xs uppercase tracking-[0.16em] text-[color:var(--band-brass)] font-medium">
-              360° Walkthrough · {walkthrough.venueType}
+              {projectionMode === "360" ? "360° Street View" : "180° Panorama"} ·{" "}
+              {walkthrough.venueType}
             </p>
             <h2
               id="walkthrough-modal-title"
@@ -280,7 +300,9 @@ export function WalkthroughViewerModal({
                 ].join(" ")}
               >
                 <Compass className="w-4 h-4" aria-hidden="true" />
-                <span>360° view</span>
+                <span>
+                  {projectionMode === "360" ? "360° view" : "180° view"}
+                </span>
               </button>
             </div>
 
@@ -325,8 +347,8 @@ export function WalkthroughViewerModal({
             const dx = e.clientX - draggingRef.current.x;
             const dy = e.clientY - draggingRef.current.y;
             draggingRef.current = { x: e.clientX, y: e.clientY };
-            setLon((v) => v - dx * 0.25);
-            setLat((v) => Math.max(-85, Math.min(85, v + dy * 0.25)));
+            setLon((v) => clampLon(v - dx * 0.25));
+            setLat((v) => clampLat(v + dy * 0.25));
             if (stripRef.current) {
               stripRef.current.scrollLeft -= dx;
             }
@@ -382,8 +404,9 @@ export function WalkthroughViewerModal({
                 lon={lon}
                 lat={lat}
                 fov={fov}
-                ariaLabel={`360 degree view of ${walkthrough.title}`}
+                ariaLabel={`${projectionMode === "360" ? "360 degree Street View" : "180 degree panoramic view"} of ${walkthrough.title}`}
                 onContextLost={() => setContextLost(true)}
+                onProjectionDetected={setProjectionMode}
               />
             )}
           </div>
@@ -394,7 +417,9 @@ export function WalkthroughViewerModal({
           <p className="text-xs text-[color:var(--band-ink-muted)]">
             {useFallback
               ? "Showing lightweight panorama strip · Drag or use arrow keys"
-              : "Drag or use arrow keys to look around"}
+              : projectionMode === "360"
+                ? "360° Street View · Drag or use arrow keys to look around"
+                : "180° Panorama · Drag or use arrow keys to look around"}
           </p>
 
           <div className="flex flex-wrap items-center gap-2">
