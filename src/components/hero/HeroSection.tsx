@@ -8,7 +8,7 @@ import { ArrowDown } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-const MIN_TIME_DELTA = 1 / 30;
+const MIN_TIME_DELTA = 1 / 60;
 
 export function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
@@ -69,11 +69,28 @@ export function HeroSection() {
           const flushTime = () => {
             rafId = null;
             if (cancelled || !hasMetadata) return;
+            if (video.seeking) {
+              // Wait for the active frame decode to finish instead of aborting it mid-seek
+              return;
+            }
             if (Math.abs(pendingTime - lastAppliedTime) >= MIN_TIME_DELTA) {
               video.currentTime = pendingTime;
               lastAppliedTime = pendingTime;
             }
           };
+
+          const onSeeked = () => {
+            if (cancelled || !hasMetadata) return;
+            if (
+              Math.abs(pendingTime - lastAppliedTime) >= MIN_TIME_DELTA &&
+              !video.seeking
+            ) {
+              video.currentTime = pendingTime;
+              lastAppliedTime = pendingTime;
+            }
+          };
+
+          video.addEventListener("seeked", onSeeked);
 
           const captureMetadata = () => {
             if (cancelled) return;
@@ -105,7 +122,7 @@ export function HeroSection() {
               start: "top top",
               end: pinEnd,
               pin: true,
-              scrub: true,
+              scrub: 0.25,
               anticipatePin: 1,
               refreshPriority: 1,
               invalidateOnRefresh: true,
@@ -172,6 +189,7 @@ export function HeroSection() {
           return () => {
             cancelled = true;
             video.removeEventListener("loadedmetadata", captureMetadata);
+            video.removeEventListener("seeked", onSeeked);
             if (rafId !== null) {
               cancelAnimationFrame(rafId);
               rafId = null;
