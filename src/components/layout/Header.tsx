@@ -261,7 +261,7 @@ export function Header() {
         aria-modal="true"
         aria-label="Mobile navigation"
         style={{ display: "none" }}
-        className="fixed inset-0 z-40 md:hidden flex flex-col bg-[color:var(--band-bg)] text-[color:var(--band-text)]"
+        className="fixed inset-0 z-[70] md:hidden flex flex-col bg-[color:var(--band)] text-[color:var(--band-ink)]"
       >
         {/* Top bar in overlay – just logo and close */}
         <div className="flex items-center justify-between px-4 h-16 border-b border-white/10">
@@ -317,8 +317,8 @@ export function Header() {
                   "min-h-[44px] rounded-md px-2",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
                   isActive
-                    ? "text-[color:var(--band-accent)]"
-                    : "text-[color:var(--band-text)] hover:text-[color:var(--band-accent)]",
+                    ? "text-[color:var(--band-brass)]"
+                    : "text-[color:var(--band-ink)] hover:text-[color:var(--band-brass)]",
                 ].join(" ")}
                 aria-current={isActive ? "page" : undefined}
               >

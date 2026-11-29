@@ -73,7 +73,7 @@ export function Footer() {
 
   return (
     <footer
-      className="bg-[color:var(--band-bg)] text-[color:var(--band-text)]"
+      className="bg-[color:var(--band)] text-[color:var(--band-ink)]"
       aria-label="Site footer"
     >
       {/* Service area strip */}
@@ -88,7 +88,7 @@ export function Footer() {
           <Link
             href="/"
             aria-label="ZAVÉRAYA – home"
-            className="inline-block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--band-accent)] rounded-sm"
+            className="inline-block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--band-brass)] rounded-sm"
           >
             <Logo tone="light" variant="lockup" className="h-9 w-auto" />
           </Link>
@@ -104,7 +104,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.name}
-                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-[color:var(--band-muted)] hover:text-[color:var(--band-accent)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-accent)]"
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-[color:var(--band-muted)] hover:text-[color:var(--band-brass)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]"
               >
                 {s.icon}
               </a>
@@ -122,7 +122,7 @@ export function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-sm text-[color:var(--band-text)] hover:text-[color:var(--band-accent)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-accent)] rounded-sm"
+                  className="text-sm text-[color:var(--band-ink)] hover:text-[color:var(--band-brass)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)] rounded-sm"
                 >
                   {item.label}
                 </Link>
@@ -141,7 +141,7 @@ export function Footer() {
               <li key={type}>
                 <Link
                   href={`/events?type=${type}`}
-                  className="text-sm text-[color:var(--band-text)] hover:text-[color:var(--band-accent)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-accent)] rounded-sm"
+                  className="text-sm text-[color:var(--band-ink)] hover:text-[color:var(--band-brass)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)] rounded-sm"
                 >
                   {EVENT_TYPE_META[type].label}
                 </Link>
@@ -161,7 +161,7 @@ export function Footer() {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-[color:var(--band-text)] hover:text-[color:var(--band-accent)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-accent)] rounded-sm"
+                className="inline-flex items-center gap-2 text-sm text-[color:var(--band-ink)] hover:text-[color:var(--band-brass)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)] rounded-sm"
               >
                 <svg
                   aria-hidden="true"
@@ -178,7 +178,7 @@ export function Footer() {
             <li>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="text-sm text-[color:var(--band-text)] hover:text-[color:var(--band-accent)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-accent)] rounded-sm"
+                className="text-sm text-[color:var(--band-ink)] hover:text-[color:var(--band-brass)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)] rounded-sm"
               >
                 {siteConfig.email}
               </a>
@@ -202,13 +202,13 @@ export function Footer() {
           <div className="flex items-center gap-6">
             <Link
               href="/privacy"
-              className="hover:text-[color:var(--band-accent)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-accent)] rounded-sm"
+              className="hover:text-[color:var(--band-brass)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)] rounded-sm"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms"
-              className="hover:text-[color:var(--band-accent)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-accent)] rounded-sm"
+              className="hover:text-[color:var(--band-brass)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)] rounded-sm"
             >
               Booking Terms
             </Link>
