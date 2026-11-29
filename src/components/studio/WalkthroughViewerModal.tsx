@@ -8,6 +8,8 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  Compass,
+  Image as ImageIcon,
   Maximize2,
   Minimize2,
   RotateCcw,
@@ -34,6 +36,18 @@ const WalkthroughPanorama3D = dynamic(
   }
 );
 
+let cachedBaseFallback: boolean | null = null;
+
+function getWalkthroughFallback(contextLost: boolean): boolean {
+  if (contextLost) return true;
+  if (cachedBaseFallback === null) {
+    const sig = detectCapabilitySignals(false);
+    // Use 3D 360° sphere whenever WebGL2 is available, unless reduced-motion or saveData
+    cachedBaseFallback = sig.reducedMotion || sig.saveData || !sig.webgl2;
+  }
+  return cachedBaseFallback;
+}
+
 interface WalkthroughViewerModalProps {
   walkthrough: VenueWalkthrough | null;
   onClose: () => void;
@@ -45,7 +59,8 @@ export function WalkthroughViewerModal({
 }: WalkthroughViewerModalProps) {
   const [lon, setLon] = useState(0);
   const [lat, setLat] = useState(0);
-  const [fov, setFov] = useState(75);
+  const [fov, setFov] = useState(65);
+  const [viewMode, setViewMode] = useState<"360" | "photo">("360");
   const [contextLost, setContextLost] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -58,11 +73,7 @@ export function WalkthroughViewerModal({
 
   const useFallback = useSyncExternalStore(
     () => () => {},
-    () => {
-      const sig = detectCapabilitySignals(contextLost);
-      // Use 3D 360° sphere whenever WebGL2 is available, unless reduced-motion, saveData, or contextLost
-      return sig.reducedMotion || sig.saveData || sig.contextLost || !sig.webgl2;
-    },
+    () => getWalkthroughFallback(contextLost),
     () => true
   );
 
@@ -74,7 +85,8 @@ export function WalkthroughViewerModal({
     if (currentId !== null) {
       setLon(0);
       setLat(0);
-      setFov(75);
+      setFov(65);
+      setViewMode("360");
       setIsFullscreen(false);
     }
   }
@@ -142,7 +154,7 @@ export function WalkthroughViewerModal({
   const resetView = () => {
     setLon(0);
     setLat(0);
-    setFov(75);
+    setFov(65);
     if (stripRef.current) {
       stripRef.current.scrollTo({ left: 0, behavior: "smooth" });
     }
@@ -235,7 +247,43 @@ export function WalkthroughViewerModal({
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Photo view vs 360° 3D view switcher */}
+            <div
+              role="group"
+              aria-label="Viewer mode"
+              className="inline-flex items-center rounded-full border border-white/20 p-0.5 bg-[#06120D]/60"
+            >
+              <button
+                type="button"
+                aria-pressed={viewMode === "photo"}
+                onClick={() => setViewMode("photo")}
+                className={[
+                  "inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]",
+                  viewMode === "photo"
+                    ? "bg-[color:var(--emerald)] text-white"
+                    : "text-white/80 hover:text-white",
+                ].join(" ")}
+              >
+                <ImageIcon className="w-4 h-4" aria-hidden="true" />
+                <span>Photo view</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === "360"}
+                onClick={() => setViewMode("360")}
+                className={[
+                  "inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--band-brass)]",
+                  viewMode === "360"
+                    ? "bg-[color:var(--emerald)] text-white"
+                    : "text-white/80 hover:text-white",
+                ].join(" ")}
+              >
+                <Compass className="w-4 h-4" aria-hidden="true" />
+                <span>360° view</span>
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={toggleFullscreen}
@@ -290,37 +338,55 @@ export function WalkthroughViewerModal({
             draggingRef.current = null;
           }}
         >
-          {useFallback ? (
-            /* Flat panorama strip fallback */
-            <div
-              ref={stripRef}
-              className="w-full h-full overflow-x-auto overflow-y-hidden flex items-center"
-            >
-              <div
-                className="relative h-full min-w-[200%] transition-transform duration-200"
-                style={{
-                  transform: `scale(${Math.max(1.15, 75 / fov)}) translateY(${lat * 0.25}%)`,
-                }}
-              >
+          {viewMode === "photo" && (
+            /* Clean Photo View */
+            <div className="relative w-full h-full flex items-center justify-center p-4 sm:p-6 bg-[#06120D]">
+              <div className="relative w-full h-full max-w-4xl">
                 <Image
-                  src={walkthrough.panoramaSrc}
-                  alt={`${walkthrough.title} panoramic venue view`}
+                  src={walkthrough.previewSrc}
+                  alt={`${walkthrough.title} — ${walkthrough.description}`}
                   fill
-                  sizes="200vw"
-                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  className="object-contain transition-transform duration-200"
+                  style={{ transform: `scale(${Math.max(1, 65 / fov)})` }}
                 />
               </div>
             </div>
-          ) : (
-            <WalkthroughPanorama3D
-              src={walkthrough.panoramaSrc}
-              lon={lon}
-              lat={lat}
-              fov={fov}
-              ariaLabel={`360 degree view of ${walkthrough.title}`}
-              onContextLost={() => setContextLost(true)}
-            />
           )}
+
+          <div className={viewMode === "360" ? "w-full h-full" : "hidden"}>
+            {useFallback ? (
+              /* Flat panorama strip fallback */
+              <div
+                ref={stripRef}
+                className="w-full h-full overflow-x-auto overflow-y-hidden flex items-center"
+              >
+                <div
+                  className="relative h-full min-w-[200%] transition-transform duration-200"
+                  style={{
+                    transform: `scale(${Math.max(1.15, 75 / fov)}) translateY(${lat * 0.25}%)`,
+                  }}
+                >
+                  <Image
+                    src={walkthrough.panoramaSrc}
+                    alt={`${walkthrough.title} panoramic venue view`}
+                    fill
+                    sizes="200vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            ) : (
+              <WalkthroughPanorama3D
+                src={walkthrough.panoramaSrc}
+                lon={lon}
+                lat={lat}
+                fov={fov}
+                ariaLabel={`360 degree view of ${walkthrough.title}`}
+                onContextLost={() => setContextLost(true)}
+              />
+            )}
+          </div>
         </div>
 
         {/* Controls bar (shrink-0) */}

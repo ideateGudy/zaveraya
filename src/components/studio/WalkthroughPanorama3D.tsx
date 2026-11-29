@@ -41,12 +41,12 @@ function PanoramaSphere({
           return;
         }
         tex.colorSpace = THREE.SRGBColorSpace;
-        // Smoothly mirror-tile horizontally when source image is narrower than 2:1 equirectangular
+        // Tile horizontally with mirrored wrap so standard 4:3 room photos form a seamless 360° perimeter
         tex.wrapS = THREE.MirroredRepeatWrapping;
         tex.wrapT = THREE.ClampToEdgeWrapping;
         const aspect = tex.image ? tex.image.width / tex.image.height : 2;
         if (aspect < 1.8) {
-          tex.repeat.set(2, 1);
+          tex.repeat.set(3, 1);
         }
         tex.needsUpdate = true;
         loadedTex = tex;
