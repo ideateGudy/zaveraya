@@ -5,8 +5,8 @@ export const siteConfig = {
   tagline: "Every occasion, beautifully staged.",
   description:
     "Event decoration and production studio in Lagos and Abuja for weddings, corporate galas, private dinners, milestones, and memorials.",
-  domain: "zaveraya.ng", // TODO(client): confirm live production domain
-  url: "https://zaveraya.ng", // TODO(client): confirm live production URL
+  domain: "zaveraya.vercel.app",
+  url: "https://zaveraya.vercel.app",
   whatsappNumber: "+2349033069636",
   whatsappDisplay: "+234 903 306 9636",
   whatsappDigits: "2349033069636",
